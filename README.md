@@ -51,6 +51,16 @@ UI 组件、图标来源与完整配色表见 [docs/UI-DESIGN.md](docs/UI-DESIGN
 
 ![一句话排期](docs/screenshots/nlp.png)
 
+## Docker
+
+完整 Web 栈支持 Docker Compose：
+
+```bash
+docker compose up --build
+```
+
+打开 <http://localhost:3001>。数据库使用命名卷持久化，首次启动会自动建表和写入演示数据。详细说明见 [docs/DOCKER.md](docs/DOCKER.md)。
+
 ## 移动端骨架
 
 `mobile/` 是 Flutter 初始化骨架，包含 Material 3 应用外壳、今天/周视图/设置三个入口、事件模型、HTTP 客户端和今天事件列表。
