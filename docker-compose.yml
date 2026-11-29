@@ -54,7 +54,7 @@ services:
       SMARTPLANNER_DB_USERNAME: smartplanner
       SMARTPLANNER_DB_PASSWORD: smartplanner
       SMARTPLANNER_ENGINE_URL: http://engine:8000
-      SMARTPLANNER_CORS_ORIGINS: http://localhost:3001,http://127.0.0.1:3001
+      SMARTPLANNER_CORS_ORIGINS: ${SMARTPLANNER_CORS_ORIGINS:-http://localhost:3001,http://127.0.0.1:3001}
       SMARTPLANNER_SEED_ENABLED: "true"
     ports:
       - "8080:8080"

@@ -38,7 +38,7 @@ Override it when building for another host:
 NEXT_PUBLIC_API_BASE_URL=http://192.168.1.20:8080 docker compose up --build
 ```
 
-CORS in `docker-compose.yml` must include the web origin. The default is `http://localhost:3001` and `http://127.0.0.1:3001`.
+CORS in `docker-compose.yml` must include the web origin. The default is `http://localhost:3001` and `http://127.0.0.1:3001`; override `SMARTPLANNER_CORS_ORIGINS` for another host.
 
 The Java API reads:
 
