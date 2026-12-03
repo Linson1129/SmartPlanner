@@ -8,7 +8,8 @@
     "start": "next start -p 3001",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prebuild": "node scripts/check-build-port.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
