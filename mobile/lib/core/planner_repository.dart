@@ -1,5 +1,7 @@
 import '../models/create_event_input.dart';
 import '../models/delete_result.dart';
+import '../models/profile.dart';
+import '../models/weather_city.dart';
 import '../models/schedule_event.dart';
 import 'api_client.dart';
 
@@ -15,6 +17,15 @@ abstract class PlannerRepository {
   Future<ScheduleEvent> completeEvent(int id);
 
   Future<DeleteResult> deleteEvent(int id);
+
+  Future<Profile> fetchProfile();
+
+  Future<Profile> updateProfile(Profile profile);
+
+  Future<List<WeatherCity>> fetchWeatherCities();
+
+  Future<WeatherSnapshot?> fetchWeather(
+      DateTime day, String province, String? city);
 }
 
 class ApiPlannerRepository implements PlannerRepository {
@@ -50,5 +61,29 @@ class ApiPlannerRepository implements PlannerRepository {
   @override
   Future<DeleteResult> deleteEvent(int id) {
     return _client.deleteEvent(id);
+  }
+
+  @override
+  Future<Profile> fetchProfile() {
+    return _client.fetchProfile();
+  }
+
+  @override
+  Future<Profile> updateProfile(Profile profile) {
+    return _client.updateProfile(profile);
+  }
+
+  @override
+  Future<List<WeatherCity>> fetchWeatherCities() {
+    return _client.fetchWeatherCities();
+  }
+
+  @override
+  Future<WeatherSnapshot?> fetchWeather(
+    DateTime day,
+    String province,
+    String? city,
+  ) {
+    return _client.fetchWeather(day, province, city);
   }
 }

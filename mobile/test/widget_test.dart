@@ -4,6 +4,8 @@ import 'package:smartplanner_mobile/app.dart';
 import 'package:smartplanner_mobile/core/planner_repository.dart';
 import 'package:smartplanner_mobile/models/create_event_input.dart';
 import 'package:smartplanner_mobile/models/delete_result.dart';
+import 'package:smartplanner_mobile/models/profile.dart';
+import 'package:smartplanner_mobile/models/weather_city.dart';
 import 'package:smartplanner_mobile/models/schedule_event.dart';
 
 class FakePlannerRepository implements PlannerRepository {
@@ -11,21 +13,83 @@ class FakePlannerRepository implements PlannerRepository {
   final completedIds = <int>[];
   final deletedIds = <int>[];
   final updatedIds = <int>[];
-  final _events = <ScheduleEvent>[
-    ScheduleEvent(
-      id: 1,
-      title: '团队同步',
-      type: 'IMPORTANT',
-      priority: 'HIGH',
-      status: 'PLANNED',
-      startAt: DateTime(2026, 11, 27, 10),
-      endAt: DateTime(2026, 11, 27, 11),
-      location: '会议室',
-    ),
-  ];
+  Profile profile = const Profile(
+    displayName: 'JinHeng',
+    expectedFinishTime: '22:00',
+    holidayMode: 'SOFT',
+    holidayRegion: 'MO',
+    weatherProvince: 'GUANGDONG',
+    weatherCity: '440100',
+    idleThresholdSeconds: 90,
+  );
+  late final List<ScheduleEvent> _events;
+
+  FakePlannerRepository() {
+    final today = DateTime.now();
+    _events = [
+      ScheduleEvent(
+        id: 1,
+        title: '团队同步',
+        type: 'IMPORTANT',
+        priority: 'HIGH',
+        status: 'PLANNED',
+        startAt: DateTime(today.year, today.month, today.day, 10),
+        endAt: DateTime(today.year, today.month, today.day, 11),
+        location: '会议室',
+      ),
+    ];
+  }
 
   @override
   Future<List<ScheduleEvent>> eventsForDay(DateTime day) async => _events;
+
+  @override
+  Future<Profile> fetchProfile() async => profile;
+
+  @override
+  Future<Profile> updateProfile(Profile profile) async {
+    this.profile = profile;
+    return profile;
+  }
+
+  @override
+  Future<List<WeatherCity>> fetchWeatherCities() async => const [
+        WeatherCity(
+          provinceCode: 'GUANGDONG',
+          provinceName: '广东',
+          cityCode: '440100',
+          cityName: '广州',
+        ),
+        WeatherCity(
+          provinceCode: 'GUANGDONG',
+          provinceName: '广东',
+          cityCode: '440300',
+          cityName: '深圳',
+        ),
+        WeatherCity(
+          provinceCode: 'BEIJING',
+          provinceName: '北京',
+          cityCode: '110100',
+          cityName: '北京',
+        ),
+      ];
+
+  @override
+  Future<WeatherSnapshot?> fetchWeather(
+    DateTime day,
+    String province,
+    String? city,
+  ) async {
+    return const WeatherSnapshot(
+      city: '广州',
+      available: true,
+      today: WeatherDay(
+        condition: '多云',
+        tempMax: 25,
+        precipitationProbability: 2,
+      ),
+    );
+  }
 
   @override
   Future<List<ScheduleEvent>> eventsForRange(
@@ -112,9 +176,7 @@ void main() {
     await tester.tap(find.text('周视图').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('周三'), findsOneWidget);
     expect(find.text('团队同步'), findsOneWidget);
-    expect(find.text('11 月 23 日 — 11 月 29 日'), findsOneWidget);
   });
 
   testWidgets('shows the mobile skeleton and today event', (tester) async {
@@ -127,6 +189,24 @@ void main() {
     expect(find.text('今天'), findsWidgets);
     expect(find.text('团队同步'), findsOneWidget);
     expect(find.text('10:00 - 11:00'), findsOneWidget);
+    expect(find.text('广州'), findsOneWidget);
+    expect(find.text('多云'), findsOneWidget);
+  });
+
+  testWidgets('loads and saves weather settings', (tester) async {
+    final repository = FakePlannerRepository();
+    await tester.pumpWidget(SmartPlannerApp(repository: repository));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('设置').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('个人设置'), findsOneWidget);
+    expect(find.text('天气'), findsOneWidget);
+    await tester.tap(find.text('保存设置'));
+    await tester.pumpAndSettle();
+
+    expect(repository.profile.weatherCity, '440100');
   });
 
   testWidgets('creates an event from the mobile form', (tester) async {

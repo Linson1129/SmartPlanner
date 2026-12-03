@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/planner_repository.dart';
 import '../../models/schedule_event.dart';
+import '../../models/weather_city.dart';
 import '../create/event_form_sheet.dart';
 import '../detail/event_detail_sheet.dart';
 
@@ -16,17 +17,30 @@ class TodayPage extends StatefulWidget {
 
 class _TodayPageState extends State<TodayPage> {
   late Future<List<ScheduleEvent>> _events;
+  late Future<WeatherSnapshot?> _weather;
 
   @override
   void initState() {
     super.initState();
     _events = widget.repository.eventsForDay(DateTime.now());
+    _weather = _loadWeather();
+  }
+
+  Future<WeatherSnapshot?> _loadWeather() async {
+    final profile = await widget.repository.fetchProfile();
+    return widget.repository.fetchWeather(
+      DateTime.now(),
+      profile.weatherProvince,
+      profile.weatherCity,
+    );
   }
 
   Future<void> _reload() async {
     final next = widget.repository.eventsForDay(DateTime.now());
+    final weather = _loadWeather();
     setState(() {
       _events = next;
+      _weather = weather;
     });
     await next;
   }
@@ -103,7 +117,68 @@ class _TodayPageState extends State<TodayPage> {
                 height: 1.1,
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 12),
+            FutureBuilder<WeatherSnapshot?>(
+              future: _weather,
+              builder: (context, snapshot) {
+                final weather = snapshot.data;
+                final day = weather?.today;
+                if (weather == null || !weather.available || day == null) {
+                  return const SizedBox.shrink();
+                }
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.cloud_outlined,
+                        size: 16,
+                        color: Color(0xFF64748B),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        weather.city,
+                        style: const TextStyle(
+                          color: Color(0xFF64748B),
+                          fontSize: 12,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        day.condition,
+                        style: const TextStyle(
+                          color: Color(0xFF111827),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      if (day.tempMax != null) ...[
+                        const SizedBox(width: 6),
+                        Text(
+                          '${day.tempMax!.round()}°',
+                          style: const TextStyle(
+                            color: Color(0xFF111827),
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                      if ((day.precipitationProbability ?? 0) > 0) ...[
+                        const SizedBox(width: 6),
+                        Text(
+                          '降水 ${day.precipitationProbability!.round()}%',
+                          style: const TextStyle(
+                            color: Color(0xFF64748B),
+                            fontSize: 11,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 8),
             FutureBuilder<List<ScheduleEvent>>(
               future: _events,
               builder: (context, snapshot) {

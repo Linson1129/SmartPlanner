@@ -11,9 +11,11 @@ Flutter client skeleton for SmartPlanner.
 - Week view with a seven-day grouped event list and previous/next navigation
 - Create and edit event bottom sheet with title, type, priority, start/end time, and location
 - Event detail sheet with completion and deletion actions
+- Settings page for display name, finish time, and province/city weather
+- Today weather summary for the selected city
 - Widget test with an injected repository
 
-The Settings screen is a placeholder for the next mobile iteration. The Web application remains the reference implementation.
+Quick Add and offline support remain for the next mobile iteration. The Web application remains the reference implementation.
 
 ## Run
 
@@ -45,6 +47,7 @@ lib/
   features/
     create/event_form_sheet.dart
     detail/event_detail_sheet.dart
+    settings/settings_page.dart
     today/today_page.dart
     week/week_page.dart
     placeholders/placeholder_page.dart

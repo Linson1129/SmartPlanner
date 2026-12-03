@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'core/planner_repository.dart';
 import 'features/placeholders/placeholder_page.dart';
+import 'features/settings/settings_page.dart';
 import 'features/today/today_page.dart';
 import 'features/week/week_page.dart';
 
@@ -50,10 +51,7 @@ class _SmartPlannerAppState extends State<SmartPlannerApp> {
           children: [
             TodayPage(repository: widget.repository),
             WeekPage(repository: widget.repository),
-            const PlaceholderPage(
-              title: '设置',
-              icon: Icons.tune_rounded,
-            ),
+            SettingsPage(repository: widget.repository),
           ],
         ),
         bottomNavigationBar: NavigationBar(
