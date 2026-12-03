@@ -4,6 +4,7 @@ import '../../core/planner_repository.dart';
 import '../../models/schedule_event.dart';
 import '../../models/weather_city.dart';
 import '../create/event_form_sheet.dart';
+import '../quick_add/quick_add_sheet.dart';
 import '../detail/event_detail_sheet.dart';
 
 class TodayPage extends StatefulWidget {
@@ -58,6 +59,18 @@ class _TodayPageState extends State<TodayPage> {
     }
   }
 
+  Future<void> _openQuickAdd() async {
+    final created = await showModalBottomSheet<ScheduleEvent>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (context) => QuickAddSheet(repository: widget.repository),
+    );
+    if (created != null) {
+      await _reload();
+    }
+  }
+
   Future<void> _openDetail(ScheduleEvent event) async {
     final changed = await showModalBottomSheet<bool>(
       context: context,
@@ -87,6 +100,11 @@ class _TodayPageState extends State<TodayPage> {
         title: const Text('SmartPlanner'),
         centerTitle: false,
         actions: [
+          IconButton(
+            tooltip: '一句话添加',
+            onPressed: _openQuickAdd,
+            icon: const Icon(Icons.auto_awesome_outlined),
+          ),
           IconButton(
             tooltip: '刷新',
             onPressed: () => _reload(),

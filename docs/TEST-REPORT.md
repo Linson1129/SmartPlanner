@@ -17,7 +17,7 @@
 | Python engine | `cd engine && .venv/bin/pytest` | 38 passed |
 | Java API | `cd backend && mvn test` | 11 passed |
 | Frontend | `cd web && pnpm test` | 19 passed |
-| Flutter mobile | `cd mobile && flutter test` | 12 passed |
+| Flutter mobile | `cd mobile && flutter test` | 14 passed |
 | Production build | `cd web && pnpm build` | passed |
 | Smoke | `./scripts/smoke.sh` | 18 checks passed |
 
@@ -43,7 +43,7 @@
 - Container children, visual containment and goal completion.
 - Weather chip and rainy-day reminder.
 - Natural-language quick add, direct creation and form prefill.
-- Mobile event list, week view, event creation and editing, event detail, settings and weather.
+- Mobile event list, week view, event creation and editing, event detail, settings, weather and quick add.
 - Drag-to-reschedule in the day view.
 - Light theme and layout consistency.
 - Collapsible sidebar on desktop; drawer on mobile.

@@ -1,5 +1,6 @@
 import '../models/create_event_input.dart';
 import '../models/delete_result.dart';
+import '../models/nlp_draft.dart';
 import '../models/profile.dart';
 import '../models/weather_city.dart';
 import '../models/schedule_event.dart';
@@ -17,6 +18,8 @@ abstract class PlannerRepository {
   Future<ScheduleEvent> completeEvent(int id);
 
   Future<DeleteResult> deleteEvent(int id);
+
+  Future<NlpDraft> parseSentence(String text);
 
   Future<Profile> fetchProfile();
 
@@ -61,6 +64,11 @@ class ApiPlannerRepository implements PlannerRepository {
   @override
   Future<DeleteResult> deleteEvent(int id) {
     return _client.deleteEvent(id);
+  }
+
+  @override
+  Future<NlpDraft> parseSentence(String text) {
+    return _client.parseSentence(text);
   }
 
   @override

@@ -4,6 +4,7 @@ import 'package:smartplanner_mobile/app.dart';
 import 'package:smartplanner_mobile/core/planner_repository.dart';
 import 'package:smartplanner_mobile/models/create_event_input.dart';
 import 'package:smartplanner_mobile/models/delete_result.dart';
+import 'package:smartplanner_mobile/models/nlp_draft.dart';
 import 'package:smartplanner_mobile/models/profile.dart';
 import 'package:smartplanner_mobile/models/weather_city.dart';
 import 'package:smartplanner_mobile/models/schedule_event.dart';
@@ -42,6 +43,19 @@ class FakePlannerRepository implements PlannerRepository {
 
   @override
   Future<List<ScheduleEvent>> eventsForDay(DateTime day) async => _events;
+
+  @override
+  Future<NlpDraft> parseSentence(String text) async {
+    final start = DateTime.now().add(const Duration(days: 1));
+    return NlpDraft(
+      title: '快速会议',
+      startAt: DateTime(start.year, start.month, start.day, 15),
+      endAt: DateTime(start.year, start.month, start.day, 16),
+      type: 'NORMAL',
+      priority: 'MEDIUM',
+      location: '会议室',
+    );
+  }
 
   @override
   Future<Profile> fetchProfile() async => profile;
@@ -207,6 +221,25 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(repository.profile.weatherCity, '440100');
+  });
+
+  testWidgets('creates an event from quick add', (tester) async {
+    final repository = FakePlannerRepository();
+    await tester.pumpWidget(SmartPlannerApp(repository: repository));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('一句话添加'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, '明天下午3点开会');
+    await tester.tap(find.text('解析'));
+    await tester.pumpAndSettle();
+    expect(find.text('快速会议'), findsOneWidget);
+
+    await tester.tap(find.text('直接创建'));
+    await tester.pumpAndSettle();
+
+    expect(repository.created.single.title, '快速会议');
+    expect(find.text('快速会议'), findsOneWidget);
   });
 
   testWidgets('creates an event from the mobile form', (tester) async {

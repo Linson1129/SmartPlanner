@@ -13,9 +13,10 @@ Flutter client skeleton for SmartPlanner.
 - Event detail sheet with completion and deletion actions
 - Settings page for display name, finish time, and province/city weather
 - Today weather summary for the selected city
+- Quick Add: parse a sentence and create the draft directly
 - Widget test with an injected repository
 
-Quick Add and offline support remain for the next mobile iteration. The Web application remains the reference implementation.
+Offline support and push notifications remain for the next mobile iteration. The Web application remains the reference implementation.
 
 ## Run
 
@@ -47,6 +48,7 @@ lib/
   features/
     create/event_form_sheet.dart
     detail/event_detail_sheet.dart
+    quick_add/quick_add_sheet.dart
     settings/settings_page.dart
     today/today_page.dart
     week/week_page.dart

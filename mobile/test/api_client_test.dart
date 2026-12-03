@@ -66,6 +66,38 @@ void main() {
     expect(event.priority, 'HIGH');
   });
 
+  test('parseSentence posts text and parses the draft', () async {
+    late http.Request captured;
+    final client = ApiClient(
+      baseUrl: 'http://127.0.0.1:8080',
+      client: MockClient((request) async {
+        captured = request;
+        return http.Response(
+          jsonEncode({
+            'title': '快速会议',
+            'startAt': '2026-12-04T15:00:00',
+            'endAt': '2026-12-04T16:00:00',
+            'type': 'NORMAL',
+            'priority': 'MEDIUM',
+            'location': '会议室',
+            'notes': '明天下午3点开会',
+            'confidence': 0.9,
+            'matches': ['明天', '下午3点'],
+          }),
+          200,
+          headers: {'content-type': 'application/json'},
+        );
+      }),
+    );
+
+    final draft = await client.parseSentence('明天下午3点开会');
+    expect(captured.method, 'POST');
+    expect(captured.url.path, '/api/nlp/parse');
+    expect(jsonDecode(captured.body)['text'], '明天下午3点开会');
+    expect(draft.title, '快速会议');
+    expect(draft.startAt, DateTime(2026, 12, 4, 15));
+  });
+
   test('eventsForRange requests the selected week window', () async {
     late http.Request captured;
     final client = ApiClient(

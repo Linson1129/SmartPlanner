@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 
 import '../models/create_event_input.dart';
 import '../models/delete_result.dart';
+import '../models/nlp_draft.dart';
 import '../models/profile.dart';
 import '../models/weather_city.dart';
 import '../models/schedule_event.dart';
@@ -159,6 +160,31 @@ class ApiClient {
       rethrow;
     } catch (_) {
       throw const ApiException('无法删除事件');
+    }
+  }
+
+  Future<NlpDraft> parseSentence(String text) async {
+    final uri = Uri.parse('$baseUrl/api/nlp/parse');
+    try {
+      final response = await _client
+          .post(
+            uri,
+            headers: const {'Content-Type': 'application/json'},
+            body: jsonEncode({'text': text}),
+          )
+          .timeout(const Duration(seconds: 8));
+      if (response.statusCode < 200 || response.statusCode >= 300) {
+        throw ApiException('服务返回 ${response.statusCode}');
+      }
+      final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+      if (decoded is! Map<String, dynamic>) {
+        throw const ApiException('解析结果格式不正确');
+      }
+      return NlpDraft.fromJson(decoded);
+    } on ApiException {
+      rethrow;
+    } catch (_) {
+      throw const ApiException('无法解析这句话');
     }
   }
 
