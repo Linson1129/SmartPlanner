@@ -173,7 +173,7 @@ cd web && pnpm test
 
 当前测试结果：
 
-- Python：38 passed
+- Python：40 passed
 - Java：11 passed
 - Vitest：19 passed
 - Flutter：14 passed

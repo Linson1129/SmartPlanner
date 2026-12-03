@@ -312,12 +312,16 @@ def _find_location(text: str) -> tuple[str | None, str | None]:
     if explicit:
         return explicit.group(1), explicit.group(0)
     match = re.search(
-        r"(?:在|去|到|前往|飞往)([\u4e00-\u9fa5A-Za-z0-9·]{1,12}?)(?=(?:[，,。；;\s]|开会|吃饭|玩|旅行|出差|学习|复习|看书|工作|上课|考试|见|看|买|逛|跑步|健身|$))",
+        r"(?:(?<![现正])在|(?<![睡直])到|去|前往|飞往)([\u4e00-\u9fa5A-Za-z0-9·]{1,12}?)(?=(?:[，,。；;\s]|开会|吃饭|玩|旅行|出差|学习|复习|看书|工作|上课|考试|见|看|买|逛|跑步|健身|$))",
         text,
     )
     if match:
         candidate = match.group(1)
-        if re.fullmatch(r"[0-9一二两三四五六七八九十]{1,3}[点时].*", candidate):
+        if re.match(
+            r"^(?:今天|明天|后天|大后天|周[一二三四五六日天]|星期[一二三四五六日天]|"
+            r"凌晨|早上|上午|中午|下午|傍晚|晚上|夜里|[0-9一二两三四五六七八九十]{1,3}[点时])",
+            candidate,
+        ):
             return None, None
         return candidate, match.group(0)
     return None, None
@@ -351,6 +355,7 @@ def _clean_title(text: str, matched: list[str], location: str | None) -> str:
         if token and token not in location_tokens:
             result = result.replace(token, " ")
     result = re.sub(r"(优先级高|优先级低|优先高|优先低|提前.*?提醒)", " ", result)
+    result = re.sub(r"(从现在|现在开始|马上开始)", " ", result)
     result = re.sub(r"(大概是|大约|差不多|可能|应该是|应该|就是|然后|一般|通常|平常|左右|前后|吧|这样子|这样吧|这样|的样子)", " ", result)
     result = re.sub(r"[，,。；;.!！?？：:]+", " ", result)
     result = re.sub(r"\s+", " ", result).strip()
@@ -367,8 +372,8 @@ def _clean_title(text: str, matched: list[str], location: str | None) -> str:
         result = "开会"
     elif result in ("会议", "一个会议"):
         result = "会议"
-    elif result in ("开始", "结束", "开始 结束", "开始结束", "收尾"):
-        result = "新安排"
+    elif result in ("开始", "结束", "开始 结束", "开始结束", "收尾", "睡", "睡到"):
+        result = "新安排" if result != "睡" and result != "睡到" else "睡觉"
     if not result:
         result = "新安排"
     return result[:200]
@@ -450,6 +455,37 @@ def parse_sentence(text: str, now: datetime | None = None) -> NlpDraftOut:
         end = start + duration
         if end <= start:
             end = start + timedelta(hours=1)
+
+    # "从现在睡到/到...点" describes an open range starting now, not a start
+    # time at the mentioned clock time.
+    if "从现在" in text:
+        range_to = re.search(
+            rf"(?:睡到|到|至|直到)\s*(?:今天|明天|后天|大后天)?\s*"
+            rf"(?:{PERIOD_PATTERN}\s*)?"
+            rf"(?:[0-9]{{1,2}}|[一二两三四五六七八九十]{{1,3}})\s*[点时]",
+            text,
+        )
+        if range_to and time_info.hour is not None:
+            range_token = range_to.group(0)
+            for token in (range_token, time_info.text, date_text, "从现在"):
+                if token and token not in matched:
+                    matched.append(token)
+            start = now.replace(second=0, microsecond=0)
+            end = datetime.combine(target_date, time(hour, minute))
+            if end <= start:
+                end = end + timedelta(days=1)
+            open_title = _clean_title(text, matched, location)
+            return NlpDraftOut(
+                title=open_title,
+                start_at=start,
+                end_at=end,
+                type=event_type,
+                priority=priority,
+                location=location,
+                notes=text,
+                confidence=0.72,
+                matches=matched,
+            )
 
     # A weekday or "today/tonight" that has already passed should move forward,
     # not create an event in the past. Explicit calendar dates are left as typed.

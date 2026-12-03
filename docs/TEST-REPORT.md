@@ -14,7 +14,7 @@
 
 | Suite | Command | Result |
 | --- | --- | --- |
-| Python engine | `cd engine && .venv/bin/pytest` | 38 passed |
+| Python engine | `cd engine && .venv/bin/pytest` | 40 passed |
 | Java API | `cd backend && mvn test` | 11 passed |
 | Frontend | `cd web && pnpm test` | 19 passed |
 | Flutter mobile | `cd mobile && flutter test` | 14 passed |
@@ -32,7 +32,7 @@
 - Goal completion converts a goal into a container and records completed time.
 - Soft/strong reminder selection based on browser presence.
 - Weather mapping, province/city selection, fallback behavior and weather-sensitive event fields.
-- Chinese date/time/range parsing, past-time rollover and quick-add defaults.
+- Chinese date/time/range parsing, open ranges such as "从现在睡到...", past-time rollover and quick-add defaults.
 - Day/week/month layout calculations and cross-day event segmentation.
 
 ## Manual checks

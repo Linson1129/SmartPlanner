@@ -156,3 +156,19 @@ def test_sparse_quick_add_still_has_usable_defaults():
     assert draft.title == "新安排"
     assert draft.start_at == datetime(2026, 11, 7, 15, 0)
     assert draft.end_at == datetime(2026, 11, 7, 16, 0)
+
+
+def test_open_range_from_now_until_tonight():
+    now = datetime(2026, 12, 3, 13, 48)
+    draft = parse_sentence("我要从现在睡一个大觉，睡到今天下午6点", now)
+    assert draft.title == "睡一个大觉"
+    assert draft.start_at == datetime(2026, 12, 3, 13, 48)
+    assert draft.end_at == datetime(2026, 12, 3, 18, 0)
+    assert draft.location is None
+
+
+def test_open_range_from_now_until_tomorrow_morning():
+    now = datetime(2026, 12, 3, 23, 30)
+    draft = parse_sentence("从现在睡到明天早上8点", now)
+    assert draft.start_at == datetime(2026, 12, 3, 23, 30)
+    assert draft.end_at == datetime(2026, 12, 4, 8, 0)
