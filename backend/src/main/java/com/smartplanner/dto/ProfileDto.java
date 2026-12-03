@@ -13,6 +13,7 @@ public record ProfileDto(
         HolidayMode holidayMode,
         HolidayRegion holidayRegion,
         WeatherProvince weatherProvince,
+        String weatherCity,
         int idleThresholdSeconds,
         boolean demoSeeded
 ) {

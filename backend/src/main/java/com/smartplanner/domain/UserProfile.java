@@ -43,6 +43,9 @@ public class UserProfile {
     @Column(name = "weather_province", length = 30)
     private WeatherProvince weatherProvince = WeatherProvince.MACAU;
 
+    @Column(name = "weather_city", length = 20)
+    private String weatherCity;
+
     @Column(name = "idle_threshold_seconds", nullable = false)
     private int idleThresholdSeconds = 90;
 

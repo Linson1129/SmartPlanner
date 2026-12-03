@@ -4,7 +4,8 @@ import { Button, Dialog, IconButton } from "@mui/material";
 import { useEffect, useState } from "react";
 import { Check, Clock3, Flag, Landmark, Settings2, X } from "lucide-react";
 import type { HolidayMode, HolidayRegion, Profile, SystemStatus } from "@/lib/types";
-import { fetchSystemStatus, updateProfile, ApiRequestError } from "@/lib/api";
+import { fetchSystemStatus, fetchWeatherCities, updateProfile, ApiRequestError } from "@/lib/api";
+import type { WeatherCity } from "@/lib/types";
 import { DEFAULT_WEATHER_PROVINCE, WEATHER_PROVINCES } from "@/lib/weather-provinces";
 import { Spinner } from "./ui";
 
@@ -27,6 +28,8 @@ export function SettingsDialog({ open, profile, onClose, onSaved }: SettingsDial
   const [holidayMode, setHolidayMode] = useState<HolidayMode>("SOFT");
   const [holidayRegion, setHolidayRegion] = useState<HolidayRegion>("MO");
   const [weatherProvince, setWeatherProvince] = useState(DEFAULT_WEATHER_PROVINCE);
+  const [weatherCity, setWeatherCity] = useState("");
+  const [weatherCities, setWeatherCities] = useState<WeatherCity[]>([]);
   const [idleThreshold, setIdleThreshold] = useState(90);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +43,9 @@ export function SettingsDialog({ open, profile, onClose, onSaved }: SettingsDial
     setHolidayMode(profile.holidayMode);
     setHolidayRegion(profile.holidayRegion);
     setWeatherProvince(profile.weatherProvince ?? DEFAULT_WEATHER_PROVINCE);
+    setWeatherCity(profile.weatherCity ?? "");
     setIdleThreshold(profile.idleThresholdSeconds);
+    fetchWeatherCities().then(setWeatherCities).catch(() => setWeatherCities([]));
     setError(null);
     setSaving(false);
     setStatus(null);
@@ -73,6 +78,7 @@ export function SettingsDialog({ open, profile, onClose, onSaved }: SettingsDial
         holidayMode,
         holidayRegion,
         weatherProvince,
+        weatherCity: weatherCity || null,
         idleThresholdSeconds: idleThreshold,
       });
       onSaved(updated);
@@ -126,10 +132,29 @@ export function SettingsDialog({ open, profile, onClose, onSaved }: SettingsDial
             </div>
             <label className="settings-field weather-province-field">
               <span>天气省份</span>
-              <select value={weatherProvince} onChange={(event) => setWeatherProvince(event.target.value)}>
+              <select
+                value={weatherProvince}
+                onChange={(event) => {
+                  const next = event.target.value;
+                  setWeatherProvince(next);
+                  const firstCity = weatherCities.find((city) => city.provinceCode === next);
+                  setWeatherCity(firstCity?.cityCode ?? "");
+                }}
+              >
                 {WEATHER_PROVINCES.map((province) => (
                   <option key={province.code} value={province.code}>{province.label}</option>
                 ))}
+              </select>
+            </label>
+            <label className="settings-field weather-city-field">
+              <span>天气城市</span>
+              <select value={weatherCity} onChange={(event) => setWeatherCity(event.target.value)}>
+                <option value="">省会默认</option>
+                {weatherCities
+                  .filter((city) => city.provinceCode === weatherProvince)
+                  .map((city) => (
+                    <option key={city.cityCode} value={city.cityCode}>{city.cityName}</option>
+                  ))}
               </select>
             </label>
             <div className="settings-field range-field">

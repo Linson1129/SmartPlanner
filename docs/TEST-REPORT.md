@@ -17,7 +17,7 @@
 | Python engine | `cd engine && .venv/bin/pytest` | 38 passed |
 | Java API | `cd backend && mvn test` | 11 passed |
 | Frontend | `cd web && pnpm test` | 19 passed |
-| Flutter mobile | `cd mobile && flutter test` | 11 passed |
+| Flutter mobile | `cd mobile && flutter test` | 12 passed |
 | Production build | `cd web && pnpm build` | passed |
 | Smoke | `./scripts/smoke.sh` | 18 checks passed |
 
@@ -31,7 +31,7 @@
 - DDL warnings and expected finish time.
 - Goal completion converts a goal into a container and records completed time.
 - Soft/strong reminder selection based on browser presence.
-- Weather mapping, province selection, fallback behavior and weather-sensitive event fields.
+- Weather mapping, province/city selection, fallback behavior and weather-sensitive event fields.
 - Chinese date/time/range parsing, past-time rollover and quick-add defaults.
 - Day/week/month layout calculations and cross-day event segmentation.
 
@@ -43,7 +43,7 @@
 - Container children, visual containment and goal completion.
 - Weather chip and rainy-day reminder.
 - Natural-language quick add, direct creation and form prefill.
-- Mobile event list, week view, event creation and editing, event detail, completion and deletion.
+- Mobile event list, week view, event creation and editing, event detail, settings and weather.
 - Drag-to-reschedule in the day view.
 - Light theme and layout consistency.
 - Collapsible sidebar on desktop; drawer on mobile.

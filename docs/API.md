@@ -207,6 +207,7 @@
   "holidayMode": "SOFT",
   "holidayRegion": "MO",
   "weatherProvince": "MACAU",
+  "weatherCity": null,
   "idleThresholdSeconds": 90,
   "demoSeeded": true
 }
@@ -221,11 +222,12 @@
   "holidayMode": "SOFT",
   "holidayRegion": "MO",
   "weatherProvince": "MACAU",
+  "weatherCity": null,
   "idleThresholdSeconds": 90
 }
 ```
 
-`weatherProvince` 使用省级代码，例如 `BEIJING`、`GUANGDONG`、`MACAU`；`idleThresholdSeconds` 范围 20–600；`expectedFinishTime` 格式 `HH:mm`。
+`weatherProvince` 使用省级代码，例如 `BEIJING`、`GUANGDONG`、`MACAU`；`weatherCity` 使用城市代码，例如 `110100`；`idleThresholdSeconds` 范围 20–600；`expectedFinishTime` 格式 `HH:mm`。
 
 ## 节假日
 
@@ -328,9 +330,13 @@ Spring Boot Actuator 健康检查，返回 `{"status":"UP"}`。
 
 ## 天气
 
-### `GET /api/weather?from=2026-11-06&to=2026-11-20&province=BEIJING`
+### `GET /api/weather?from=2026-11-06&to=2026-11-20&province=BEIJING&city=110100`
 
-查询从今天起最多 15 天的省级预报；`from` / `to` 为可选 ISO 日期，默认今天到 +6 天；`province` 为可选省级代码，默认 `MACAU`，支持 34 个省级行政区。Java 缓存 30 分钟，Python 适配 Open-Meteo。
+查询从今天起最多 15 天的预报；`from` / `to` 为可选 ISO 日期，默认今天到 +6 天；`province` 为可选省级代码，默认 `MACAU`；`city` 为可选城市代码，省略时使用省会坐标。Java 缓存 30 分钟，Python 适配 Open-Meteo。
+
+### `GET /api/weather/cities`
+
+返回 34 个省级行政区下可选择的城市及其代码、坐标和时区，供 Web 与移动端设置页使用。
 
 ```json
 {

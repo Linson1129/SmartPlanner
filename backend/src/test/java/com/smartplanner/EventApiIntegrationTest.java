@@ -276,6 +276,7 @@ class EventApiIntegrationTest {
                                   "holidayMode":"AVOID",
                                   "holidayRegion":"CN",
                                   "weatherProvince":"BEIJING",
+                                  "weatherCity":"110100",
                                   "idleThresholdSeconds":45
                                 }
                                 """))
@@ -284,7 +285,8 @@ class EventApiIntegrationTest {
                 .andExpect(jsonPath("$.expectedFinishTime", is("23:15")))
                 .andExpect(jsonPath("$.holidayMode", is("AVOID")))
                 .andExpect(jsonPath("$.holidayRegion", is("CN")))
-                .andExpect(jsonPath("$.weatherProvince", is("BEIJING")));
+                .andExpect(jsonPath("$.weatherProvince", is("BEIJING")))
+                .andExpect(jsonPath("$.weatherCity", is("110100")));
 
         when(engineClient.holidays(2026, "CN")).thenReturn(new EngineDtos.HolidayResponse(
                 2026,
@@ -304,10 +306,15 @@ class EventApiIntegrationTest {
 
     @Test
     void weatherAndNlpEndpointsAreExposed() throws Exception {
+        mockMvc.perform(get("/api/weather/cities"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].cityCode", notNullValue()));
+
         mockMvc.perform(get("/api/weather")
                         .param("from", "2026-11-06")
                         .param("to", "2026-11-08")
-                        .param("province", "BEIJING"))
+                        .param("province", "BEIJING")
+                        .param("city", "110100"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.available", is(true)))
                 .andExpect(jsonPath("$.days[0].condition", is("中雨")))

@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS user_profile (
   holiday_mode ENUM('OFF', 'SOFT', 'AVOID') NOT NULL,
   holiday_region ENUM('CN', 'MO') NOT NULL,
   weather_province VARCHAR(30) NULL,
+  weather_city VARCHAR(20) NULL,
   idle_threshold_seconds INT NOT NULL,
   demo_seeded BOOLEAN NOT NULL,
   created_at DATETIME(6) NOT NULL,

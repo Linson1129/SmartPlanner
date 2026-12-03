@@ -57,6 +57,9 @@ public class ProfileService {
         profile.setHolidayMode(request.holidayMode());
         profile.setHolidayRegion(request.holidayRegion());
         profile.setWeatherProvince(request.weatherProvince());
+        profile.setWeatherCity(request.weatherCity() == null || request.weatherCity().isBlank()
+                ? null
+                : request.weatherCity().trim());
         profile.setIdleThresholdSeconds(request.idleThresholdSeconds());
         return toDto(repository.save(profile));
     }
@@ -85,6 +88,7 @@ public class ProfileService {
                 profile.getHolidayMode(),
                 profile.getHolidayRegion(),
                 profile.getWeatherProvince() == null ? WeatherProvince.MACAU : profile.getWeatherProvince(),
+                profile.getWeatherCity(),
                 profile.getIdleThresholdSeconds(),
                 profile.isDemoSeeded()
         );

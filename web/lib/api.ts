@@ -13,6 +13,7 @@ import type {
   ScheduleEvent,
   SystemStatus,
   Weather,
+  WeatherCity,
 } from "./types";
 
 const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8080").replace(/\/$/, "");
@@ -89,6 +90,7 @@ export function updateProfile(payload: {
   holidayMode: string;
   holidayRegion: string;
   weatherProvince: string;
+  weatherCity: string | null;
   idleThresholdSeconds: number;
 }): Promise<Profile> {
   return request<Profile>("/api/profile", {
@@ -134,8 +136,17 @@ export function moveEvent(
   });
 }
 
-export function fetchWeather(from: string, to: string, province = "MACAU"): Promise<Weather> {
-  return request<Weather>(`/api/weather${query({ from, to, province })}`);
+export function fetchWeather(
+  from: string,
+  to: string,
+  province = "MACAU",
+  city?: string | null,
+): Promise<Weather> {
+  return request<Weather>(`/api/weather${query({ from, to, province, city: city ?? undefined })}`);
+}
+
+export function fetchWeatherCities(): Promise<WeatherCity[]> {
+  return request<WeatherCity[]>("/api/weather/cities");
 }
 
 export function parseSentence(text: string): Promise<NlpDraft> {

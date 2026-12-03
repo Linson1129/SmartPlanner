@@ -22,6 +22,8 @@ public record ProfileUpdateRequest(
         @NotNull HolidayMode holidayMode,
         @NotNull HolidayRegion holidayRegion,
         @NotNull WeatherProvince weatherProvince,
+        @Size(max = 20, message = "城市代码不能超过 20 个字符")
+        String weatherCity,
         @Min(value = 20, message = "活跃判定不能少于 20 秒")
         @Max(value = 600, message = "活跃判定不能超过 600 秒")
         int idleThresholdSeconds

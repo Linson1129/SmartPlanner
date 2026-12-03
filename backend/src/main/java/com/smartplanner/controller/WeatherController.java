@@ -2,6 +2,7 @@ package com.smartplanner.controller;
 
 import com.smartplanner.domain.WeatherProvince;
 import com.smartplanner.dto.WeatherDto;
+import com.smartplanner.service.WeatherCityCatalog;
 import com.smartplanner.service.WeatherService;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,10 +18,16 @@ import java.time.LocalDate;
 public class WeatherController {
 
     private final WeatherService weatherService;
+    private final WeatherCityCatalog weatherCityCatalog;
     private final Clock clock;
 
-    public WeatherController(WeatherService weatherService, Clock clock) {
+    public WeatherController(
+            WeatherService weatherService,
+            WeatherCityCatalog weatherCityCatalog,
+            Clock clock
+    ) {
         this.weatherService = weatherService;
+        this.weatherCityCatalog = weatherCityCatalog;
         this.clock = clock;
     }
 
@@ -30,10 +37,16 @@ public class WeatherController {
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
             @RequestParam(required = false)
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
-            @RequestParam(defaultValue = "MACAU") WeatherProvince province
+            @RequestParam(defaultValue = "MACAU") WeatherProvince province,
+            @RequestParam(required = false) String city
     ) {
         LocalDate start = from != null ? from : LocalDate.now(clock);
         LocalDate end = to != null ? to : start.plusDays(6);
-        return weatherService.forecast(start, end, province);
+        return weatherService.forecast(start, end, province, city);
+    }
+
+    @GetMapping("/cities")
+    public java.util.List<WeatherCityCatalog.City> cities() {
+        return weatherCityCatalog.all();
     }
 }

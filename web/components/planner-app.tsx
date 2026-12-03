@@ -212,6 +212,7 @@ export function PlannerApp() {
       toApiDate(weatherRange.from),
       toApiDate(weatherRange.to),
       profile?.weatherProvince ?? "MACAU",
+      profile?.weatherCity,
     )
       .then((next) => {
         if (!ignore) setWeather(next);
@@ -222,7 +223,13 @@ export function PlannerApp() {
     return () => {
       ignore = true;
     };
-  }, [weatherRange.from, weatherRange.to, profile?.weatherProvince, refreshKey]);
+  }, [
+    weatherRange.from,
+    weatherRange.to,
+    profile?.weatherProvince,
+    profile?.weatherCity,
+    refreshKey,
+  ]);
 
   const handleHeartbeat = useCallback((response: HeartbeatResponse) => {
     for (const reminder of response.reminders) {

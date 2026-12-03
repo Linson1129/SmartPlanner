@@ -93,6 +93,7 @@ export interface Profile {
   holidayMode: HolidayMode;
   holidayRegion: HolidayRegion;
   weatherProvince: string;
+  weatherCity: string | null;
   idleThresholdSeconds: number;
   demoSeeded: boolean;
 }
@@ -162,6 +163,16 @@ export interface WeatherDay {
   rainy: boolean;
   snowy: boolean;
   stormy: boolean;
+}
+
+export interface WeatherCity {
+  provinceCode: string;
+  provinceName: string;
+  cityCode: string;
+  cityName: string;
+  latitude: number;
+  longitude: number;
+  timezone: string;
 }
 
 export interface Weather {
