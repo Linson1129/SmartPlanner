@@ -175,7 +175,7 @@ cd web && pnpm test
 
 - Python：40 passed
 - Java：11 passed
-- Vitest：19 passed
+- Vitest：20 passed
 - Flutter：14 passed
 - 冒烟：18 checks
 

@@ -381,6 +381,17 @@
   box-shadow: 0 10px 18px -14px rgba(80, 40, 55, 0.5);
 }
 
+.goal-block.is-complete-goal {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--plum) 34%, var(--line));
+  background: color-mix(in srgb, var(--plum) 9%, var(--surface));
+  box-shadow: 0 2px 8px -8px rgba(80, 40, 55, 0.4);
+}
+
+.goal-block.is-complete-goal .goal-meta {
+  color: color-mix(in srgb, var(--plum) 72%, var(--muted));
+}
+
 .goal-block.is-extended {
   border-right-style: dashed;
 }
@@ -1800,4 +1811,12 @@
 
 .event-block.type-important .event-weather {
   color: #ffe0cd;
+}
+
+.week-span.goal-complete,
+.month-span.goal-complete,
+.month-chip.goal-complete {
+  background: color-mix(in srgb, var(--plum) 9%, var(--surface));
+  border-color: color-mix(in srgb, var(--plum) 30%, var(--line));
+  color: var(--plum);
 }

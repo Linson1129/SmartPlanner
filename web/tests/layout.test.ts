@@ -93,6 +93,23 @@ describe("day segments", () => {
     expect(layout.lanes.every((lane) => lane.segments.length === 0)).toBe(true);
   });
 
+  it("keeps a completed goal out of container shells", () => {
+    const completed = makeEvent(3, {
+      type: "CONTAINER",
+      startAt: iso(2026, 11, 2, 9),
+      endAt: iso(2026, 11, 5, 10, 30),
+      goalCompleted: true,
+      completedAt: iso(2026, 11, 5, 10, 30),
+      status: "DONE",
+    });
+    const layout = layoutDay([completed], day, now);
+    expect(layout.containers).toHaveLength(0);
+    expect(layout.goals).toHaveLength(0);
+    expect(layout.completedGoals).toHaveLength(1);
+    expect(layout.completedGoals[0].startMin).toBe(10 * 60 + 30);
+    expect(layout.lanes.every((lane) => lane.segments.length === 0)).toBe(true);
+  });
+
   it("marks casual events that are currently in their window", () => {
     const casual = makeEvent(1, {
       type: "CASUAL",

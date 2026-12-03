@@ -629,7 +629,7 @@ function EventDetails({
           <Target size={17} />
           <div>
             <strong>这段目标实际投入了 {formatDuration(actualMinutes)}</strong>
-            <span>完成后已自动转为容器，后续可以继续往里放事件。</span>
+            <span>完成后只记录实际投入，不再作为进行中的目标重复显示。</span>
           </div>
         </div>
       ) : null}

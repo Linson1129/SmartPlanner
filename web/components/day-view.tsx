@@ -36,8 +36,9 @@ export function DayView({ events, date, now, holiday, weatherDay, weatherCity, l
   const layout = useMemo(() => layoutDay(events, date, now), [events, date, now]);
   const isToday = isSameDay(date, now);
 
-  const goalRowCount = layout.goals.length
-    ? Math.max(...layout.goals.map((segment) => segment.row)) + 1
+  const goalSegments = [...layout.goals, ...layout.completedGoals];
+  const goalRowCount = goalSegments.length
+    ? Math.max(...goalSegments.map((segment) => segment.row)) + 1
     : 1;
   const goalBandHeight = 16 + goalRowCount * 42;
 
@@ -149,6 +150,15 @@ export function DayView({ events, date, now, holiday, weatherDay, weatherCity, l
             >
               <span className="lane-watermark">GOAL</span>
               {isToday ? <NowLine now={now} /> : null}
+              {layout.completedGoals.map((segment) => (
+                <GoalBlock
+                  key={`goal-${segment.event.id}`}
+                  segment={segment}
+                  now={now}
+                  completed
+                  onOpen={onOpenEvent}
+                />
+              ))}
               {layout.goals.map((segment) => (
                 <GoalBlock
                   key={`goal-${segment.event.id}`}
@@ -157,7 +167,7 @@ export function DayView({ events, date, now, holiday, weatherDay, weatherCity, l
                   onOpen={onOpenEvent}
                 />
               ))}
-              {layout.goals.length === 0 ? (
+              {goalSegments.length === 0 ? (
                 <span className="lane-empty-hint">点击新建目标</span>
               ) : null}
             </div>
@@ -389,24 +399,33 @@ function EventBlock({
 function GoalBlock({
   segment,
   now,
+  completed = false,
   onOpen,
 }: {
   segment: DaySegment;
   now: Date;
+  completed?: boolean;
   onOpen: (event: ScheduleEvent) => void;
 }) {
   const { event } = segment;
   const durationWidth = ((segment.endMin - segment.startMin) / 60) * HOUR_WIDTH - 2;
-  const width = Math.max(58, durationWidth, estimateTitleWidth(event.title));
-  const extended = width > durationWidth + 1;
-  const long = durationWidth > 300;
-  const left = (segment.startMin / 60) * HOUR_WIDTH + 1;
+  const completion = completed
+    ? parseDateTime(event.completedAt) ?? parseDateTime(event.endAt)
+    : null;
+  const width = completed
+    ? Math.max(176, estimateTitleWidth(event.title) + 66)
+    : Math.max(58, durationWidth, estimateTitleWidth(event.title));
+  const extended = !completed && width > durationWidth + 1;
+  const long = !completed && durationWidth > 300;
+  const left = completed && completion
+    ? (minutesOfDay(completion) / 60) * HOUR_WIDTH + 1
+    : (segment.startMin / 60) * HOUR_WIDTH + 1;
   const top = 8 + segment.row * 42;
   return (
     <button
       type="button"
       data-event
-      className={`goal-block ${extended ? "is-extended" : ""} ${long ? "is-long" : ""}`}
+      className={`goal-block ${completed ? "is-complete-goal" : ""} ${extended ? "is-extended" : ""} ${long ? "is-long" : ""}`}
       style={{ left, top, width }}
       onClick={(clickEvent) => {
         clickEvent.stopPropagation();
@@ -415,7 +434,9 @@ function GoalBlock({
       title={`${event.title} · 目标进行中`}
     >
       <span className="goal-title"><Target size={12} />{event.title}</span>
-      <span className="goal-meta">目标 · 已投入 {eventElapsed(event, now)}</span>
+      <span className="goal-meta">
+        {completed ? `目标已完成 · 投入 ${eventElapsed(event, now)}` : `目标 · 已投入 ${eventElapsed(event, now)}`}
+      </span>
     </button>
   );
 }

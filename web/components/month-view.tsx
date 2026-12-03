@@ -99,7 +99,7 @@ export function MonthView({ events, date, now, holidays, onPickDay, onCreateAt, 
                             <button
                               key={event.id}
                               type="button"
-                              className={`month-chip type-${event.type.toLowerCase()} ${event.status === "DONE" ? "is-done" : ""} ${isCasualActive(event, now) ? "casual-live" : ""}`}
+                              className={`month-chip type-${event.type.toLowerCase()} ${event.goalCompleted ? "goal-complete" : ""} ${event.status === "DONE" ? "is-done" : ""} ${isCasualActive(event, now) ? "casual-live" : ""}`}
                               onClick={(clickEvent) => {
                                 clickEvent.stopPropagation();
                                 onOpenEvent(event);
@@ -150,7 +150,7 @@ export function MonthView({ events, date, now, holidays, onPickDay, onCreateAt, 
                       <button
                         key={`${week[0].toISOString()}-${span.event.id}`}
                         type="button"
-                        className={`month-span type-${span.event.type.toLowerCase()} ${span.continuesBefore ? "before" : ""} ${span.continuesAfter ? "after" : ""} ${isCasualActive(span.event, now) ? "casual-live" : ""}`}
+                        className={`month-span type-${span.event.type.toLowerCase()} ${span.event.goalCompleted ? "goal-complete" : ""} ${span.continuesBefore ? "before" : ""} ${span.continuesAfter ? "after" : ""} ${isCasualActive(span.event, now) ? "casual-live" : ""}`}
                         style={{
                           left: `calc(${(span.startIndex / 7) * 100}% + 2px)`,
                           width: `calc(${((span.endIndex - span.startIndex + 1) / 7) * 100}% - 4px)`,

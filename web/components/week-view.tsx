@@ -140,7 +140,7 @@ export function WeekView({ events, date, now, holidays, weatherByDate, onCreateA
                     key={`span-${span.event.id}-${span.startIndex}`}
                     type="button"
                     data-event
-                    className={`week-span type-${span.event.type.toLowerCase()} ${span.continuesBefore ? "before" : ""} ${span.continuesAfter ? "after" : ""}`}
+                    className={`week-span type-${span.event.type.toLowerCase()} ${span.event.goalCompleted ? "goal-complete" : ""} ${span.continuesBefore ? "before" : ""} ${span.continuesAfter ? "after" : ""}`}
                     style={{ left: `calc(${left}% + 2px)`, width: `calc(${width}% - 4px)`, top: 8 + span.row * 25 }}
                     onClick={() => onOpenEvent(span.event)}
                     title={`${span.event.title} · 跨天`}
@@ -166,8 +166,8 @@ export function WeekView({ events, date, now, holidays, weatherByDate, onCreateA
               </div>
               {days.map((day, dayIndex) => {
                 const entries = perDay[dayIndex];
-                const containers = entries.filter(({ segment }) => segment.event.type === "CONTAINER");
-                const regularEntries = entries.filter(({ segment }) => segment.event.type !== "CONTAINER");
+                const containers = entries.filter(({ segment }) => segment.event.type === "CONTAINER" && !segment.event.goalCompleted);
+                const regularEntries = entries.filter(({ segment }) => segment.event.type !== "CONTAINER" && !segment.event.goalCompleted);
                 const isToday = isSameDay(day, now);
                 return (
                   <div

@@ -21,6 +21,7 @@ export interface DayLane {
 export interface DayLayout {
   containers: DaySegment[];
   goals: DaySegment[];
+  completedGoals: DaySegment[];
   lanes: DayLane[];
   totalEvents: number;
 }
@@ -105,6 +106,7 @@ function assignRows(segments: DaySegment[]): number {
 export function layoutDay(events: ScheduleEvent[], date: Date, now: Date): DayLayout {
   const containers: DaySegment[] = [];
   const goals: DaySegment[] = [];
+  const completedGoals: DaySegment[] = [];
   const prioritySegments: Record<Priority, DaySegment[]> = {
     HIGH: [],
     MEDIUM: [],
@@ -114,7 +116,14 @@ export function layoutDay(events: ScheduleEvent[], date: Date, now: Date): DayLa
   for (const event of events) {
     const segment = daySegment(event, date, now);
     if (!segment) continue;
-    if (event.type === "CONTAINER") {
+    if (event.goalCompleted) {
+      const completed = parseDateTime(event.completedAt) ?? parseDateTime(event.endAt);
+      if (completed) {
+        segment.startMin = minutesOfDay(completed);
+        segment.endMin = Math.min(24 * 60, segment.startMin + 30);
+      }
+      completedGoals.push(segment);
+    } else if (event.type === "CONTAINER") {
       containers.push(segment);
     } else if (isOpenGoal(event)) {
       goals.push(segment);
@@ -128,8 +137,9 @@ export function layoutDay(events: ScheduleEvent[], date: Date, now: Date): DayLa
   containers.forEach((container) => {
     container.row = 0;
   });
-  if (goals.length) {
-    assignRows(goals);
+  const allGoals = [...goals, ...completedGoals];
+  if (allGoals.length) {
+    assignRows(allGoals);
   }
 
   const lanes: DayLane[] = (["HIGH", "MEDIUM", "LOW"] as Priority[]).map((priority) => {
@@ -146,8 +156,10 @@ export function layoutDay(events: ScheduleEvent[], date: Date, now: Date): DayLa
   return {
     containers,
     goals,
+    completedGoals,
     lanes,
-    totalEvents: containers.length + goals.length + lanes.reduce((sum, lane) => sum + lane.segments.length, 0),
+    totalEvents: containers.length + goals.length + completedGoals.length
+      + lanes.reduce((sum, lane) => sum + lane.segments.length, 0),
   };
 }
 

@@ -16,7 +16,7 @@
 | --- | --- | --- |
 | Python engine | `cd engine && .venv/bin/pytest` | 40 passed |
 | Java API | `cd backend && mvn test` | 11 passed |
-| Frontend | `cd web && pnpm test` | 19 passed |
+| Frontend | `cd web && pnpm test` | 20 passed |
 | Flutter mobile | `cd mobile && flutter test` | 14 passed |
 | Production build | `cd web && pnpm build` | passed |
 | Smoke | `./scripts/smoke.sh` | 18 checks passed |
@@ -40,7 +40,7 @@
 - Day, week and month navigation.
 - Create, edit, complete and delete events.
 - Conflict dialog and applying a suggested change.
-- Container children, visual containment and goal completion.
+- Container children, visual containment, completed goal markers and goal completion.
 - Weather chip and rainy-day reminder.
 - Natural-language quick add, direct creation and form prefill.
 - Mobile event list, week view, event creation and editing, event detail, settings, weather and quick add.
