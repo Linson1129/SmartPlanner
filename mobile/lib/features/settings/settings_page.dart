@@ -101,7 +101,7 @@ class _SettingsPageState extends State<SettingsPage> {
               Text(
                 _error!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Color(0xFF64748B), fontSize: 12),
+                style: const TextStyle(color: Color(0xFF6D7168), fontSize: 12),
               ),
               const SizedBox(height: 10),
               OutlinedButton(onPressed: _load, child: const Text('重试')),
@@ -122,7 +122,7 @@ class _SettingsPageState extends State<SettingsPage> {
         const Text(
           '个人设置',
           style: TextStyle(
-            color: Color(0xFF111827),
+            color: Color(0xFF1C211D),
             fontSize: 22,
             fontWeight: FontWeight.w700,
           ),
@@ -148,7 +148,7 @@ class _SettingsPageState extends State<SettingsPage> {
         const Text(
           '天气',
           style: TextStyle(
-            color: Color(0xFF111827),
+            color: Color(0xFF1C211D),
             fontSize: 16,
             fontWeight: FontWeight.w700,
           ),

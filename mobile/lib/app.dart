@@ -26,20 +26,20 @@ class _SmartPlannerAppState extends State<SmartPlannerApp> {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF2563EB),
+          seedColor: const Color(0xFFB44A2E),
           brightness: Brightness.light,
         ),
-        scaffoldBackgroundColor: const Color(0xFFF6F7F9),
+        scaffoldBackgroundColor: const Color(0xFFF2EFE7),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.white,
-          foregroundColor: Color(0xFF111827),
+          backgroundColor: Color(0xFFFCFAF4),
+          foregroundColor: Color(0xFF1C211D),
           surfaceTintColor: Colors.transparent,
           elevation: 0,
           scrolledUnderElevation: 0,
         ),
         navigationBarTheme: const NavigationBarThemeData(
-          backgroundColor: Colors.white,
-          indicatorColor: Color(0xFFEFF6FF),
+          backgroundColor: Color(0xFFFCFAF4),
+          indicatorColor: Color(0xFFF4E4DC),
           labelTextStyle: WidgetStatePropertyAll(
             TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
           ),

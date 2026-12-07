@@ -90,7 +90,7 @@ class _WeekPageState extends State<WeekPage> {
                       child: Text(
                         _rangeLabel(_weekStart),
                         style: const TextStyle(
-                          color: Color(0xFF111827),
+                          color: Color(0xFF1C211D),
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
                         ),
@@ -186,8 +186,8 @@ class _DayGroup extends StatelessWidget {
                 _weekdayLabel(day.weekday),
                 style: TextStyle(
                   color: isToday
-                      ? const Color(0xFF2563EB)
-                      : const Color(0xFF111827),
+                      ? const Color(0xFF3E6476)
+                      : const Color(0xFF1C211D),
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                 ),
@@ -197,8 +197,8 @@ class _DayGroup extends StatelessWidget {
                 '${day.month}/${day.day}',
                 style: TextStyle(
                   color: isToday
-                      ? const Color(0xFF2563EB)
-                      : const Color(0xFF64748B),
+                      ? const Color(0xFF3E6476)
+                      : const Color(0xFF6D7168),
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                 ),
@@ -208,7 +208,7 @@ class _DayGroup extends StatelessWidget {
                 const Text(
                   '今天',
                   style: TextStyle(
-                    color: Color(0xFF2563EB),
+                    color: Color(0xFF3E6476),
                     fontSize: 10,
                     fontWeight: FontWeight.w600,
                   ),
@@ -222,7 +222,7 @@ class _DayGroup extends StatelessWidget {
               padding: EdgeInsets.only(left: 2, top: 2, bottom: 4),
               child: Text(
                 '暂无安排',
-                style: TextStyle(color: Color(0xFF94A3B8), fontSize: 12),
+                style: TextStyle(color: Color(0xFF969A90), fontSize: 12),
               ),
             )
           else
@@ -256,7 +256,7 @@ class _WeekEventCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: Color(0xFFFCFAF4),
       borderRadius: BorderRadius.circular(10),
       child: InkWell(
         onTap: onTap,
@@ -265,7 +265,7 @@ class _WeekEventCard extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(11, 10, 11, 10),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: const Color(0xFFE5E7EB)),
+            border: Border.all(color: const Color(0xFFDDD7C9)),
           ),
           child: Row(
             children: [
@@ -287,7 +287,7 @@ class _WeekEventCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: Color(0xFF111827),
+                        color: Color(0xFF1C211D),
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
@@ -296,7 +296,7 @@ class _WeekEventCard extends StatelessWidget {
                     Text(
                       _timeRange(event),
                       style: const TextStyle(
-                        color: Color(0xFF64748B),
+                        color: Color(0xFF6D7168),
                         fontSize: 11,
                       ),
                     ),
@@ -322,15 +322,15 @@ class _WeekEventCard extends StatelessWidget {
   Color _typeColor(String type) {
     switch (type) {
       case 'IMPORTANT':
-        return const Color(0xFFDC2626);
+        return const Color(0xFFB44A2E);
       case 'CASUAL':
-        return const Color(0xFFD97706);
+        return const Color(0xFF9B6B22);
       case 'CONTAINER':
-        return const Color(0xFF2563EB);
+        return const Color(0xFF3E6476);
       case 'GOAL':
-        return const Color(0xFF7C3AED);
+        return const Color(0xFF6F4C62);
       default:
-        return const Color(0xFF475569);
+        return const Color(0xFF36594A);
     }
   }
 }
@@ -350,12 +350,12 @@ class _WeekMessage extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(Icons.calendar_view_week_outlined,
-                size: 30, color: Color(0xFF64748B)),
+                size: 30, color: Color(0xFF6D7168)),
             const SizedBox(height: 10),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: Color(0xFF64748B), fontSize: 12),
+              style: const TextStyle(color: Color(0xFF6D7168), fontSize: 12),
             ),
             const SizedBox(height: 8),
             action,

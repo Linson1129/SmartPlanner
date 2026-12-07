@@ -60,7 +60,7 @@ class _EventDetailSheetState extends State<EventDetailSheet> {
                   child: Text(
                     event.title,
                     style: const TextStyle(
-                      color: Color(0xFF111827),
+                      color: Color(0xFF1C211D),
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
                       height: 1.2,
@@ -242,15 +242,15 @@ class _EventDetailSheetState extends State<EventDetailSheet> {
   Color _typeColor(String type) {
     switch (type) {
       case 'IMPORTANT':
-        return const Color(0xFFDC2626);
+        return const Color(0xFFB44A2E);
       case 'CASUAL':
-        return const Color(0xFFD97706);
+        return const Color(0xFF9B6B22);
       case 'CONTAINER':
-        return const Color(0xFF2563EB);
+        return const Color(0xFF3E6476);
       case 'GOAL':
-        return const Color(0xFF7C3AED);
+        return const Color(0xFF6F4C62);
       default:
-        return const Color(0xFF475569);
+        return const Color(0xFF36594A);
     }
   }
 }
@@ -267,12 +267,12 @@ class _DetailRow extends StatelessWidget {
       padding: const EdgeInsets.only(top: 8),
       child: Row(
         children: [
-          Icon(icon, size: 16, color: const Color(0xFF64748B)),
+          Icon(icon, size: 16, color: const Color(0xFF6D7168)),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(color: Color(0xFF64748B), fontSize: 13),
+              style: const TextStyle(color: Color(0xFF6D7168), fontSize: 13),
             ),
           ),
         ],

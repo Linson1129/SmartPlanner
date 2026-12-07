@@ -125,9 +125,9 @@ export function Sidebar({
                     justifyContent: collapsed ? "center" : "flex-start",
                     color: white,
                     "&.Mui-selected": {
-                      bgcolor: "rgba(37, 99, 235, .3)",
-                      color: "#fff",
-                      "&:hover": { bgcolor: "rgba(37, 99, 235, .4)" },
+                      bgcolor: "var(--paper)",
+                      color: "var(--ink)",
+                      "&:hover": { bgcolor: "#f7f3e9" },
                     },
                     "&:hover": { bgcolor: "rgba(255,255,255,.07)" },
                   }}

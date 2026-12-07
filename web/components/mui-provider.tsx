@@ -9,14 +9,14 @@ export function MuiProvider({ children }: { children: ReactNode }) {
     () => createTheme({
       palette: {
         mode: "light",
-        primary: { main: "#2563eb" },
-        secondary: { main: "#475569" },
-        background: { default: "#f6f7f9", paper: "#ffffff" },
-        text: { primary: "#111827", secondary: "#64748b" },
+        primary: { main: "#b44a2e" },
+        secondary: { main: "#36594a" },
+        background: { default: "#f2efe7", paper: "#fcfaf4" },
+        text: { primary: "#1c211d", secondary: "#6d7168" },
       },
       shape: { borderRadius: 10 },
       typography: {
-        fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", sans-serif',
+        fontFamily: '"Avenir Next", "Helvetica Neue", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
         button: { textTransform: "none", fontWeight: 600 },
       },
       components: {

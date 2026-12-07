@@ -1,0 +1,409 @@
+/*
+ * "Ink & Linen" visual system
+ * A quiet editorial layer over the existing component structure.
+ * Component primitives: MUI. Icons: Lucide. Type: system serif/sans.
+ */
+
+:root {
+  --paper: #f2efe7;
+  --paper-deep: #e9e4d9;
+  --surface: #fcfaf4;
+  --surface-soft: #f7f3e9;
+  --surface-raised: #fffdf8;
+
+  --ink: #1c211d;
+  --ink-soft: #38423a;
+  --muted: #6d7168;
+  --muted-2: #969a90;
+
+  --line: #ddd7c9;
+  --line-soft: #ece7dc;
+  --line-strong: #c9c0af;
+
+  --pine: #36594a;
+  --pine-deep: #244437;
+  --pine-dark: #1c2a24;
+  --sidebar: #1c2a24;
+
+  --accent: #b44a2e;
+  --accent-deep: #943821;
+  --accent-soft: #f4e4dc;
+
+  --gold: #9b6b22;
+  --gold-soft: #f7eedb;
+  --blue: #3e6476;
+  --blue-soft: #e8f0f2;
+  --plum: #6f4c62;
+  --plum-soft: #f0e6ec;
+  --green: #2f6b4f;
+
+  --font-sans: "Avenir Next", "Helvetica Neue", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+  --font-mono: "SFMono-Regular", "Cascadia Mono", "Roboto Mono", monospace;
+
+  --shadow-sm: 0 1px 2px rgba(28, 33, 29, .05), 0 12px 30px -28px rgba(28, 33, 29, .28);
+  --shadow-md: 0 2px 4px rgba(28, 33, 29, .05), 0 22px 50px -36px rgba(28, 33, 29, .38);
+  --shadow-lg: 0 30px 80px -50px rgba(28, 33, 29, .5);
+}
+
+html, body {
+  background: var(--paper);
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(900px 560px at 100% -8%, rgba(180, 74, 46, .075), transparent 66%),
+    radial-gradient(760px 620px at -8% 108%, rgba(54, 89, 74, .065), transparent 68%),
+    var(--paper);
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.topbar.mui-topbar {
+  padding-top: 20px;
+  padding-bottom: 16px;
+  background: rgba(242, 239, 231, .88);
+  border-bottom: 1px solid rgba(201, 192, 175, .46);
+  backdrop-filter: blur(18px) saturate(1.04);
+}
+
+.heading-block .eyebrow {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .15em;
+}
+
+.heading-row h1 {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.1vw, 43px);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.02;
+}
+
+.day-stamp {
+  height: 25px;
+  border-color: var(--line);
+  border-radius: 999px;
+  background: rgba(252, 250, 244, .72);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+.mui-topbar .MuiTabs-indicator {
+  height: 2px;
+  background: var(--accent);
+}
+
+.mui-topbar .MuiTab-root {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mui-topbar .MuiTab-root.Mui-selected {
+  color: var(--ink);
+}
+
+.mui-topbar .MuiTab-root.Mui-selected svg {
+  color: var(--accent);
+}
+
+.sidebar {
+  color: rgba(247, 243, 234, .9);
+  background: var(--sidebar);
+  border-right: 1px solid rgba(255, 255, 255, .055);
+  box-shadow: inset -1px 0 rgba(255, 255, 255, .035);
+}
+
+.sidebar::after {
+  display: none;
+}
+
+.sidebar-scroll {
+  padding: 26px 18px 18px;
+}
+
+.brand-mark {
+  border-color: rgba(247, 243, 234, .18);
+  background: rgba(255, 255, 255, .045);
+}
+
+.brand-slab.one {
+  background: var(--accent);
+  box-shadow: 0 3px 9px -4px rgba(180, 74, 46, .9);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  color: #f8f3e8;
+}
+
+.brand-en {
+  color: rgba(247, 243, 234, .38);
+  font-size: 8px;
+  letter-spacing: .22em;
+}
+
+.sidebar-mobile-close,
+.sidebar .MuiListItemButton-root {
+  transition: background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
+}
+
+.sidebar .MuiListItemButton-root {
+  border: 1px solid transparent;
+}
+
+.sidebar .MuiListItemButton-root.Mui-selected {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: rgba(255, 255, 255, .12);
+  box-shadow: 0 8px 20px -18px rgba(0, 0, 0, .8);
+}
+
+.sidebar .MuiListItemButton-root.Mui-selected:hover {
+  background: #f7f3e9;
+}
+
+.sidebar .MuiAvatar-root {
+  box-shadow: 0 5px 14px -10px rgba(0, 0, 0, .9);
+}
+
+.view-card {
+  border-color: var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  background-image: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.view-card::before {
+  display: none;
+}
+
+.legend-bar {
+  border-bottom-color: var(--line-soft);
+}
+
+.legend-item {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .035em;
+}
+
+.legend-item i {
+  border-radius: 50%;
+}
+
+.event-block {
+  border-radius: 9px;
+  box-shadow: 0 2px 5px -4px rgba(28, 33, 29, .4);
+}
+
+.event-block:hover {
+  box-shadow: 0 12px 24px -18px rgba(28, 33, 29, .55);
+}
+
+.event-block.type-normal {
+  background: #e9efe9;
+  border-color: #cbd9ce;
+  border-left-color: var(--pine);
+}
+
+.event-block.type-important {
+  background: var(--accent);
+  border-color: var(--accent-deep);
+  border-left-color: #7f2d1b;
+  color: #fffaf5;
+}
+
+.event-block.type-casual {
+  background: #f7edd9;
+  border-color: #e5d2ae;
+  border-left-color: var(--gold);
+  color: #6f521b;
+}
+
+.event-block.type-important .event-meta,
+.event-block.type-important .event-extra {
+  color: rgba(255, 250, 245, .72);
+}
+
+.goal-block {
+  border-radius: 9px;
+  border-color: rgba(111, 76, 98, .3);
+  background: color-mix(in srgb, var(--plum) 7%, var(--surface));
+  color: var(--plum);
+  box-shadow: 0 2px 5px -4px rgba(28, 33, 29, .3);
+}
+
+.goal-block.is-complete-goal {
+  background: var(--plum-soft);
+  border-color: rgba(111, 76, 98, .32);
+}
+
+.container-shell {
+  border-color: rgba(62, 100, 118, .36);
+}
+
+.container-shell-head {
+  border-color: var(--line);
+  background: var(--surface-raised);
+  color: var(--blue);
+  font-family: var(--font-sans);
+  font-weight: 650;
+}
+
+.container-shell.is-complete-goal {
+  border-color: rgba(111, 76, 98, .38);
+}
+
+.day-ruler,
+.day-gutter,
+.day-gutter-head,
+.week-header,
+.week-gutter,
+.week-allday,
+.week-time-col,
+.month-weekdays,
+.month-week {
+  background: var(--surface-soft);
+}
+
+.day-scroll,
+.day-canvas,
+.week-day-head,
+.week-day-col,
+.month-cell {
+  background-color: var(--surface);
+}
+
+.day-track,
+.day-lane-track {
+  border-color: var(--line-soft);
+}
+
+.week-day-head.today,
+.week-day-col.today,
+.month-cell.today {
+  background-color: color-mix(in srgb, var(--accent) 4%, var(--surface));
+}
+
+.week-event.type-normal {
+  background: #e9efe9;
+  border-color: #cbd9ce;
+}
+
+.week-event.type-important {
+  background: var(--accent);
+  border-color: var(--accent-deep);
+}
+
+.week-event.type-casual {
+  background: #f7edd9;
+  border-color: #e5d2ae;
+}
+
+.month-chip,
+.month-span {
+  border-radius: 5px;
+}
+
+.month-chip.type-important,
+.month-span.type-important {
+  background: #f3dfd6;
+}
+
+.month-chip.type-normal,
+.month-span.type-normal {
+  background: #e9efe9;
+}
+
+.modal,
+.event-panel {
+  background: var(--surface);
+}
+
+.modal-head {
+  border-bottom-color: var(--line-soft);
+}
+
+.modal-foot,
+.panel-foot {
+  background: var(--surface-soft);
+  border-top-color: var(--line-soft);
+}
+
+.settings-field input[type="text"],
+.settings-field input:not([type]),
+.settings-field input[type="time"],
+.settings-field select,
+.form-field input,
+.form-field select,
+.form-field textarea,
+.settings-field input {
+  border-color: var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.MuiDialog-paper {
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+}
+
+.MuiButton-containedPrimary {
+  background: var(--accent);
+}
+
+.MuiButton-containedPrimary:hover {
+  background: var(--accent-deep);
+}
+
+.MuiOutlinedInput-root,
+.MuiInputBase-root {
+  border-radius: 8px;
+}
+
+.MuiChip-root {
+  border-radius: 999px;
+}
+
+.weather-chip {
+  border-color: var(--line);
+  background: rgba(252, 250, 244, .74);
+  color: var(--ink-soft);
+}
+
+.away-overlay {
+  background: rgba(242, 239, 231, .4);
+}
+
+.away-card {
+  border-color: rgba(255, 253, 248, .9);
+  background: rgba(252, 250, 244, .82);
+}
+
+@media (max-width: 640px) {
+  .topbar.mui-topbar {
+    padding-top: 14px;
+    padding-bottom: 10px;
+  }
+
+  .heading-row h1 {
+    font-size: 31px;
+  }
+}

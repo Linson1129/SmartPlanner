@@ -120,7 +120,7 @@ class _TodayPageState extends State<TodayPage> {
             Text(
               '${today.month} 月 ${today.day} 日',
               style: const TextStyle(
-                color: Color(0xFF64748B),
+                color: Color(0xFF6D7168),
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),
@@ -129,7 +129,7 @@ class _TodayPageState extends State<TodayPage> {
             const Text(
               '今天',
               style: TextStyle(
-                color: Color(0xFF111827),
+                color: Color(0xFF1C211D),
                 fontSize: 32,
                 fontWeight: FontWeight.w700,
                 height: 1.1,
@@ -151,13 +151,13 @@ class _TodayPageState extends State<TodayPage> {
                       const Icon(
                         Icons.cloud_outlined,
                         size: 16,
-                        color: Color(0xFF64748B),
+                        color: Color(0xFF6D7168),
                       ),
                       const SizedBox(width: 6),
                       Text(
                         weather.city,
                         style: const TextStyle(
-                          color: Color(0xFF64748B),
+                          color: Color(0xFF6D7168),
                           fontSize: 12,
                         ),
                       ),
@@ -165,7 +165,7 @@ class _TodayPageState extends State<TodayPage> {
                       Text(
                         day.condition,
                         style: const TextStyle(
-                          color: Color(0xFF111827),
+                          color: Color(0xFF1C211D),
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
@@ -175,7 +175,7 @@ class _TodayPageState extends State<TodayPage> {
                         Text(
                           '${day.tempMax!.round()}°',
                           style: const TextStyle(
-                            color: Color(0xFF111827),
+                            color: Color(0xFF1C211D),
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                           ),
@@ -186,7 +186,7 @@ class _TodayPageState extends State<TodayPage> {
                         Text(
                           '降水 ${day.precipitationProbability!.round()}%',
                           style: const TextStyle(
-                            color: Color(0xFF64748B),
+                            color: Color(0xFF6D7168),
                             fontSize: 11,
                           ),
                         ),
@@ -246,7 +246,7 @@ class _EventCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = _eventColor(event.type);
     return Material(
-      color: Colors.white,
+      color: Color(0xFFFCFAF4),
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         onTap: onTap,
@@ -254,7 +254,7 @@ class _EventCard extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFFE5E7EB)),
+            border: Border.all(color: const Color(0xFFDDD7C9)),
           ),
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 11),
           child: Row(
@@ -276,7 +276,7 @@ class _EventCard extends StatelessWidget {
                     Text(
                       event.title,
                       style: const TextStyle(
-                        color: Color(0xFF111827),
+                        color: Color(0xFF1C211D),
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
                       ),
@@ -285,7 +285,7 @@ class _EventCard extends StatelessWidget {
                     Text(
                       _timeRange(event),
                       style: const TextStyle(
-                        color: Color(0xFF64748B),
+                        color: Color(0xFF6D7168),
                         fontSize: 12,
                       ),
                     ),
@@ -295,7 +295,7 @@ class _EventCard extends StatelessWidget {
                       Text(
                         event.location!,
                         style: const TextStyle(
-                          color: Color(0xFF94A3B8),
+                          color: Color(0xFF969A90),
                           fontSize: 11,
                         ),
                       ),
@@ -324,15 +324,15 @@ class _EventCard extends StatelessWidget {
   Color _eventColor(String type) {
     switch (type) {
       case 'IMPORTANT':
-        return const Color(0xFFDC2626);
+        return const Color(0xFFB44A2E);
       case 'CASUAL':
-        return const Color(0xFFD97706);
+        return const Color(0xFF9B6B22);
       case 'CONTAINER':
-        return const Color(0xFF2563EB);
+        return const Color(0xFF3E6476);
       case 'GOAL':
-        return const Color(0xFF7C3AED);
+        return const Color(0xFF6F4C62);
       default:
-        return const Color(0xFF475569);
+        return const Color(0xFF36594A);
     }
   }
 }
@@ -346,19 +346,19 @@ class _EmptyState extends StatelessWidget {
       margin: const EdgeInsets.only(top: 12),
       padding: const EdgeInsets.symmetric(vertical: 44, horizontal: 20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Color(0xFFFCFAF4),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: const Color(0xFFDDD7C9)),
       ),
       child: const Column(
         children: [
           Icon(Icons.event_available_rounded,
-              size: 28, color: Color(0xFF64748B)),
+              size: 28, color: Color(0xFF6D7168)),
           SizedBox(height: 10),
           Text(
             '今天还没有安排',
             style: TextStyle(
-              color: Color(0xFF111827),
+              color: Color(0xFF1C211D),
               fontSize: 14,
               fontWeight: FontWeight.w600,
             ),
@@ -381,19 +381,19 @@ class _ErrorState extends StatelessWidget {
       margin: const EdgeInsets.only(top: 12),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Color(0xFFFCFAF4),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: const Color(0xFFDDD7C9)),
       ),
       child: Column(
         children: [
           const Icon(Icons.cloud_off_rounded,
-              size: 28, color: Color(0xFF64748B)),
+              size: 28, color: Color(0xFF6D7168)),
           const SizedBox(height: 10),
           const Text(
             '暂时无法读取日程',
             style: TextStyle(
-              color: Color(0xFF111827),
+              color: Color(0xFF1C211D),
               fontSize: 14,
               fontWeight: FontWeight.w600,
             ),
@@ -402,7 +402,7 @@ class _ErrorState extends StatelessWidget {
           Text(
             message,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Color(0xFF64748B), fontSize: 12),
+            style: const TextStyle(color: Color(0xFF6D7168), fontSize: 12),
           ),
           const SizedBox(height: 12),
           OutlinedButton(onPressed: onRetry, child: const Text('重试')),
