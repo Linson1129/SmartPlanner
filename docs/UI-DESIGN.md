@@ -1,102 +1,132 @@
 # SmartPlanner UI and Color Reference
 
-## UI sources
+## Design name
 
-The interface is implemented in this repository. No purchased template or downloaded HTML theme is used.
+Ink & Linen
+
+A quiet editorial interface for a dense personal calendar. The visual system favors paper-like surfaces, a serif display face, a deep pine navigation rail, and one warm brick accent. It is intentionally restrained rather than decorative.
+
+## UI sources
 
 | Resource | Version | Usage | Link | License |
 | --- | --- | --- | --- | --- |
-| Material UI (MUI) | 9.5.0 | App bar, tabs, buttons, lists, drawer, dialogs, text fields, switches, chips, alerts, progress | https://mui.com/material-ui/ | MIT |
+| Material UI (MUI) | 9.5.0 | Tabs, buttons, chips, drawers, dialogs, fields, switches, alerts | https://mui.com/material-ui/ | MIT |
 | Emotion | 11 | MUI style engine | https://emotion.sh/ | MIT |
-| Lucide | 0.468.0 | Interface icons | https://lucide.dev/ | ISC |
+| Lucide | 0.468.0 | Interface and weather icons | https://lucide.dev/ | ISC |
 | Next.js | 15 | React application framework | https://nextjs.org/ | MIT |
 | React | 19 | Component runtime | https://react.dev/ | MIT |
-| date-fns | 4 | Date formatting and calculations | https://date-fns.org/ | MIT |
+| date-fns | 4 | Date formatting and calendar math | https://date-fns.org/ | MIT |
 
-Fonts use the operating-system UI stack: `-apple-system`, `BlinkMacSystemFont`, `Segoe UI`, `Roboto`, `Helvetica Neue`, `Arial`, `PingFang SC`, and `Noto Sans SC`. No web font is downloaded.
+The day, week, and month grids are custom React/CSS layouts. MUI does not provide a multi-column time-grid component, so MUI supplies the surrounding controls and the calendar canvas is purpose-built.
 
-### Custom interface work
+## Reference points
 
-The day, week, and month time grids are custom layouts built with React and CSS. MUI does not provide a Gantt or multi-column time-grid component, so the project uses MUI for the application shell and forms, and custom CSS for the calendar canvas.
+These links informed principles and proportions. No template, layout, illustration, or source code was copied.
 
-MUI components used:
+| Reference | What it informed |
+| --- | --- |
+| https://m3.material.io/ | Component behavior, focus states, elevation discipline, adaptive layout |
+| https://linear.app/ | Calm information density, crisp selected states, restrained accent usage |
+| https://www.notion.com/product/calendar | Temporal hierarchy, quiet surfaces, compact event presentation |
+| https://carbondesignsystem.com/ | Grid clarity, typography scale, data-heavy interface structure |
+| https://www.refactoringui.com/ | Visual hierarchy, spacing, contrast, and limited color roles |
+| https://www.typewolf.com/ | Editorial type pairing and restrained typographic scale |
 
-- `AppBar`-style header built with `Tabs`, `Button`, `IconButton`, and `Chip`
-- `Drawer`, `List`, `ListItemButton`, `Avatar`, `LinearProgress`, and `Card` in the sidebar
-- `Drawer` with `TextField`, `Select`, `Switch`, and `ToggleButtonGroup` for event editing
-- `Dialog` for conflict, settings, and quick-add flows
-- `Snackbar`-style feedback implemented with `Alert` and `Stack`
-- `Chip`, `Card`, and `LinearProgress` for weather and DDL summaries
+## Design rationale
 
-## Theme name
-
-Minimal Slate
-
-The interface uses a single light theme: neutral surfaces, one blue primary color, a navy navigation surface, and a small set of semantic event colors.
+1. The page background is warm linen instead of pure white. It reduces glare during long calendar sessions and separates the product from generic blue-on-white dashboards.
+2. The navigation rail is deep pine. It provides a stable anchor without becoming a second accent color.
+3. The date heading uses a serif display face. It becomes the visual anchor of each view while the dense timeline remains sans-serif.
+4. Brick is the single action and urgency accent. Normal, casual, container, and goal events use separate muted hues so the timeline remains legible.
+5. Shadows are shallow and directional. Cards use a border first and a shadow second.
+6. Event bars keep a visible time edge. Completed goals are rendered as compact completion markers in the goal band, not as containers.
 
 ## Core palette
 
 | Token | Value | Usage |
 | --- | --- | --- |
-| `--paper` | `#F6F7F9` | Page background |
-| `--surface` | `#FFFFFF` | Cards, dialogs, panels |
-| `--surface-soft` | `#F8FAFC` | Secondary surfaces, table headers |
-| `--ink` | `#111827` | Primary text |
-| `--ink-soft` | `#374151` | Strong secondary text |
-| `--muted` | `#6B7280` | Secondary text |
-| `--line` | `#E5E7EB` | Borders and dividers |
-| `--line-soft` | `#F1F5F9` | Subtle grid lines |
-| `--accent` | `#2563EB` | Primary action |
-| `--accent-deep` | `#1D4ED8` | Primary hover and emphasis |
-| `--accent-soft` | `#EFF6FF` | Selected state and soft emphasis |
-| Sidebar surface | `#0F172A` | Navigation column |
+| `--paper` | `#F2EFE7` | Page background |
+| `--paper-deep` | `#E9E4D9` | Recessed background |
+| `--surface` | `#FCFAF4` | Cards, dialogs, event panel |
+| `--surface-soft` | `#F7F3E9` | Secondary surfaces and inputs |
+| `--surface-raised` | `#FFFDF8` | Raised chips and compact menus |
+| `--ink` | `#1C211D` | Primary text |
+| `--ink-soft` | `#38423A` | Strong secondary text |
+| `--muted` | `#6D7168` | Secondary text |
+| `--muted-2` | `#969A90` | Disabled and tertiary text |
+| `--line` | `#DDD7C9` | Borders |
+| `--line-soft` | `#ECE7DC` | Dividers and grid lines |
+| `--accent` | `#B44A2E` | Primary action, current time, important events |
+| `--accent-deep` | `#943821` | Accent hover |
+| `--accent-soft` | `#F4E4DC` | Accent selection |
+| `--pine` | `#36594A` | Normal events and nature accent |
+| `--pine-dark` | `#1C2A24` | Navigation rail |
+| `--blue` | `#3E6476` | Containers and weather |
+| `--gold` | `#9B6B22` | Casual events |
+| `--plum` | `#6F4C62` | Goals and completed goals |
 
-## Semantic palette
-
-| Token | Value | Usage |
-| --- | --- | --- |
-| Success | `#059669` | Online and completion |
-| Warning | `#D97706` | Warnings, casual events |
-| Error | `#DC2626` | Errors, important events |
-| Container blue | `#2563EB` | Container events |
-| Goal violet | `#7C3AED` | Goal events |
+The navigation rail is `#1C2A24`. The selected navigation item uses `#F2EFE7` with `#1C211D` text, creating a clear inversion without a second accent color.
 
 ## Event palette
 
-| Event type | Foreground | Background |
+| Event type | Foreground | Background | Border or marker |
+| --- | --- | --- | --- |
+| Normal | `#2F4F43` | `#E9EFE9` | `#CBD9CE` |
+| Important | `#FFFAF5` | `#B44A2E` | `#943821` |
+| Casual | `#6F521B` | `#F7EDD9` | `#E5D2AE` |
+| Container | `#3E6476` | `#E8F0F2` | `#B9CDD5` |
+| Goal | `#6F4C62` | `#F0E6EC` | `#D8C4D1` |
+
+Completed goals use the goal palette with a solid border and a compact completion marker at the completion time.
+
+## Typography
+
+| Role | Stack | Notes |
 | --- | --- | --- |
-| Normal | `#475569` | `#F1F5F9` |
-| Important | `#FFFFFF` | `#DC2626` |
-| Casual | `#92400E` | `#FFFBEB` |
-| Container | `#1E40AF` | `#EFF6FF` |
-| Goal | `#5B21B6` | `#F5F3FF` |
+| Display | `Iowan Old Style`, `Palatino Linotype`, `Book Antiqua`, `Songti SC`, `STSong`, `Noto Serif CJK SC`, Georgia, serif | Date headings, brand wordmark |
+| Interface | `Avenir Next`, `Helvetica Neue`, `PingFang SC`, `Noto Sans SC`, system sans-serif | Navigation, body, controls, timeline |
+| Mono | `SFMono-Regular`, `Cascadia Mono`, `Roboto Mono`, monospace | Eyebrows, legend, small metadata |
+
+The display face is deliberately limited to the date and brand. The dense data surfaces stay in the interface face.
+
+## Layout and motion
+
+- Sidebar: 282 px expanded, 78 px collapsed.
+- Calendar card radius: 16 px.
+- Control radius: 8–10 px.
+- Event radius: 9 px.
+- Motion: 140–220 ms for controls; 1.15 s fade for the away-state blur.
+- Focus: 2 px accent ring; no decorative outline.
+- Away state: full-screen `backdrop-filter: blur(18px)` with a 1.15 s fade. Any pointer or keyboard event restores the workspace.
 
 ## MUI theme mapping
 
-| MUI palette key | Value |
+| MUI key | Value |
 | --- | --- |
-| `primary.main` | `#2563EB` |
-| `secondary.main` | `#475569` |
-| `background.default` | `#F6F7F9` |
-| `background.paper` | `#FFFFFF` |
-| `text.primary` | `#111827` |
-| `text.secondary` | `#64748B` |
+| `primary.main` | `#B44A2E` |
+| `secondary.main` | `#36594A` |
+| `background.default` | `#F2EFE7` |
+| `background.paper` | `#FCFAF4` |
+| `text.primary` | `#1C211D` |
+| `text.secondary` | `#6D7168` |
 
-MUI defaults are adjusted in `web/components/mui-provider.tsx`; the custom calendar tokens are declared in `web/app/styles/minimal.css`.
+MUI defaults are configured in `web/components/mui-provider.tsx`.
 
-## CSS variable file map
+## CSS file map
 
 | File | Responsibility |
 | --- | --- |
-| `web/app/styles/minimal.css` | Color tokens, flat surfaces, event colors, component overrides |
-| `web/app/styles/shell.css` | Application shell, sidebar, and top bar layout |
+| `web/app/styles/editorial.css` | Ink & Linen tokens, surfaces, typography, event colors, component overrides |
+| `web/app/styles/minimal.css` | Structural fallback tokens and flat layout rules |
+| `web/app/styles/shell.css` | Application shell, sidebar, top bar layout |
 | `web/app/styles/views.css` | Day, week, and month calendar layouts |
-| `web/app/styles/panels.css` | Event panel, dialogs, reminders, and settings |
+| `web/app/styles/panels.css` | Event panel, dialogs, reminders, away overlay |
 
 ## Contrast notes
 
-- Primary text `#111827` on `#FFFFFF` is approximately 17.5:1.
-- White text on the primary `#2563EB` is approximately 5.2:1.
-- Secondary text `#6B7280` on `#FFFFFF` is approximately 4.8:1.
+- Ink `#1C211D` on paper `#FCFAF4`: approximately 16.2:1.
+- Muted `#6D7168` on paper `#FCFAF4`: approximately 4.8:1.
+- White `#FFFAF5` on brick `#B44A2E`: approximately 5.0:1.
+- Pine `#36594A` on soft green `#E9EFE9`: approximately 6.2:1.
 
-These values meet the WCAG AA threshold for normal text.
+These meet WCAG AA for normal text at the sizes used.
