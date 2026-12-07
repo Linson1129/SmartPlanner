@@ -41,6 +41,7 @@ import {
   moveEvent,
 } from "@/lib/api";
 import { usePresence } from "@/lib/use-presence";
+import { AwayOverlay } from "./away-overlay";
 import { useToasts, ToastStack } from "./toast";
 import { Sidebar } from "./sidebar";
 import { Topbar } from "./topbar";
@@ -495,6 +496,7 @@ export function PlannerApp() {
   }, [push]);
 
   const holiday = holidays.find((item) => item.date === toApiDate(selectedDate) && item.kind === "PUBLIC_HOLIDAY") ?? null;
+  const showAway = presence.online && !presence.active;
   const weatherDay = weather?.days.find((item) => item.date === toApiDate(selectedDate)) ?? null;
   const weatherByDate = useMemo(
     () => Object.fromEntries((weather?.days ?? []).map((day) => [day.date, day])),
@@ -503,6 +505,7 @@ export function PlannerApp() {
 
   useEffect(() => {
     const onKeyDown = (keyEvent: KeyboardEvent) => {
+      if (showAway) return;
       const target = keyEvent.target as HTMLElement | null;
       if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
       if (panel || conflict || settingsOpen) return;
@@ -522,7 +525,7 @@ export function PlannerApp() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [conflict, defaultCreateStart, openCreate, panel, settingsOpen]);
+  }, [conflict, defaultCreateStart, openCreate, panel, settingsOpen, showAway]);
 
   if (!profile && profileError) {
     return (
@@ -643,6 +646,8 @@ export function PlannerApp() {
 
         </main>
       </div>
+
+      {showAway ? <AwayOverlay /> : null}
 
       {panel ? (
         <EventPanel
