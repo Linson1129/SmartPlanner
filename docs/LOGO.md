@@ -33,7 +33,9 @@ The mark is an original vector design. No stock logo, illustration, or template 
 
 ## Away state
 
-![Large mark on the away overlay](screenshots/logo-away.png)
+The away overlay no longer uses the brand mark. It shows a large thinking emoji with the instruction `点击任意键继续`.
+
+![Away state](screenshots/away-emoji.png)
 
 ## Mark palette
 
@@ -59,7 +61,6 @@ The wordmark remains a serif face, while the mark is purely vector. The brass an
 | --- | --- |
 | Sidebar | 40 px |
 | Boot screen | 92 px |
-| Away overlay | `clamp(150px, 18vw, 220px)` |
 | Browser icon | 512 px source |
 | Mobile app bar | 30 px |
 | Android launcher | 48–192 px |

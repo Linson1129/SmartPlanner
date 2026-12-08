@@ -426,11 +426,12 @@ body {
   text-align: center;
 }
 
-.away-logo {
-  width: clamp(150px, 18vw, 220px);
-  height: auto;
+.away-emoji {
   display: block;
-  filter: drop-shadow(0 28px 42px rgba(28, 33, 29, .22));
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: clamp(110px, 15vw, 190px);
+  line-height: 1;
+  filter: drop-shadow(0 28px 42px rgba(28, 33, 29, .18));
 }
 
 .away-content p {
