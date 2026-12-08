@@ -158,6 +158,13 @@ void main() {
 
     await tester.pumpWidget(SmartPlannerApp(repository: ScreenshotRepository()));
     await tester.pumpAndSettle();
+    await tester.runAsync(() async {
+      await precacheImage(
+        const AssetImage('assets/images/sp_mark.png'),
+        tester.element(find.byType(MaterialApp)),
+      );
+    });
+    await tester.pumpAndSettle();
 
     await capture(tester, '01-today.png');
 
