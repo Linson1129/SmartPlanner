@@ -67,16 +67,12 @@ export function Sidebar({
       <aside className={`sidebar mui-sidebar ${mobileOpen ? "mobile-open" : ""} ${collapsed ? "collapsed" : ""}`}>
         <Box sx={{ p: collapsed ? 1.25 : 2.25, pb: 1.5 }}>
           <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
-            <Avatar
-              variant="rounded"
-              sx={{
-                width: 38, height: 38, flex: "none",
-                bgcolor: "primary.main", color: "#fff",
-                fontWeight: 800, fontSize: 20, borderRadius: 2.25,
-              }}
-            >
-              S
-            </Avatar>
+            <Box
+              component="img"
+              src="/brand/sp-logo.svg"
+              alt="SmartPlanner"
+              sx={{ width: 40, height: 40, flex: "none", display: "block" }}
+            />
             {!collapsed ? (
               <Box sx={{ minWidth: 0, flex: 1 }}>
                 <Typography sx={{ color: "#fff", fontWeight: 700, lineHeight: 1.1, fontSize: 17 }}>

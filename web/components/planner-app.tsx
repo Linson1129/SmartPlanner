@@ -712,10 +712,6 @@ export function PlannerApp() {
 
 function BrandMark() {
   return (
-    <div className="brand-mark boot-brand" aria-hidden="true">
-      <span className="brand-slab one" />
-      <span className="brand-slab two" />
-      <span className="brand-slab three" />
-    </div>
+    <img className="boot-logo" src="/brand/sp-logo.svg" alt="" aria-hidden="true" />
   );
 }

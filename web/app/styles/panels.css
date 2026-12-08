@@ -1877,69 +1877,25 @@
   }
 }
 
-/* Away state: the whole workspace fades into frosted glass and waits for input. */
+/* Away state: full-screen frosted glass and a large brand mark. */
 .away-overlay {
   position: fixed;
   inset: 0;
   z-index: 350;
   display: grid;
   place-items: center;
-  background: rgba(246, 247, 249, 0.34);
+  background: rgba(242, 239, 231, 0.4);
   backdrop-filter: blur(18px) saturate(0.82);
   -webkit-backdrop-filter: blur(18px) saturate(0.82);
   cursor: pointer;
   animation: away-fade-in 1.15s var(--ease) both;
 }
 
-.away-card {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.74);
-  box-shadow: 0 18px 50px -30px rgba(15, 23, 42, 0.45);
-  color: var(--ink);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.away-card strong {
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.away-card small {
-  padding-left: 10px;
-  border-left: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.away-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
-}
-
 @keyframes away-fade-in {
-  from {
-    opacity: 0;
-    backdrop-filter: blur(0) saturate(1);
-    -webkit-backdrop-filter: blur(0) saturate(1);
-  }
-  to {
-    opacity: 1;
-    backdrop-filter: blur(18px) saturate(0.82);
-    -webkit-backdrop-filter: blur(18px) saturate(0.82);
-  }
+  from { opacity: 0; backdrop-filter: blur(0) saturate(1); -webkit-backdrop-filter: blur(0) saturate(1); }
+  to { opacity: 1; backdrop-filter: blur(18px) saturate(0.82); -webkit-backdrop-filter: blur(18px) saturate(0.82); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .away-overlay {
-    animation: none;
-  }
+  .away-overlay { animation: none; }
 }

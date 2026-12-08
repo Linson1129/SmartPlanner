@@ -97,6 +97,16 @@ class _TodayPageState extends State<TodayPage> {
         label: const Text('新建事件'),
       ),
       appBar: AppBar(
+        leadingWidth: 52,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 16),
+          child: Image.asset(
+            'assets/images/sp_mark.png',
+            width: 30,
+            height: 30,
+            filterQuality: FilterQuality.high,
+          ),
+        ),
         title: const Text('SmartPlanner'),
         centerTitle: false,
         actions: [

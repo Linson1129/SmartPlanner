@@ -407,3 +407,36 @@ body {
     font-size: 31px;
   }
 }
+
+.boot-logo {
+  width: 92px;
+  height: 92px;
+  display: block;
+  margin: 0 auto 10px;
+  filter: drop-shadow(0 18px 28px rgba(20, 32, 25, .22));
+}
+
+.away-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+}
+
+.away-logo {
+  width: clamp(150px, 18vw, 220px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 28px 42px rgba(28, 33, 29, .22));
+}
+
+.away-content p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .13em;
+}
