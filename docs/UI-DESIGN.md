@@ -32,6 +32,16 @@ These links informed principles and proportions. No template, layout, illustrati
 | https://www.refactoringui.com/ | Visual hierarchy, spacing, contrast, and limited color roles |
 | https://www.typewolf.com/ | Editorial type pairing and restrained typographic scale |
 
+## Brand mark
+
+The brand mark is **The Brass Monogram**, an original steampunk SP construction:
+
+- `S` is a toothed gear belt.
+- `P` is a boiler pipe with a pressure-gauge bowl, valve wheel, and copper rivets.
+- A 24-tooth outer ring frames the monogram.
+
+Full concept, palette, assets, and references are documented in [LOGO.md](LOGO.md).
+
 ## Design rationale
 
 1. The page background is warm linen instead of pure white. It reduces glare during long calendar sessions and separates the product from generic blue-on-white dashboards.

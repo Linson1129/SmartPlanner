@@ -25,7 +25,7 @@ SmartPlanner 是一个面向个人的日程管理 Web 应用，采用 Next.js + 
 
 前端和 Java API 独立构建，通过 `NEXT_PUBLIC_API_BASE_URL` 直连，CORS 由 Java 配置。Python 引擎和 MySQL 只由 Java 访问。移动端为 Flutter 骨架，复用同一套 Java API。
 
-UI 组件、设计来源、完整配色表和参考链接见 [docs/UI-DESIGN.md](docs/UI-DESIGN.md)。
+UI 组件、设计来源、完整配色表和参考链接见 [docs/UI-DESIGN.md](docs/UI-DESIGN.md)。品牌标志的构造、配色与来源见 [docs/LOGO.md](docs/LOGO.md)。
 
 ## 界面
 
