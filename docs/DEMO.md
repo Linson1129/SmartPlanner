@@ -1,0 +1,79 @@
+# SmartPlanner Feature Demos
+
+These clips were re-recorded in the current Ink & Linen interface. The original GIFs were used only as storyboards and requirement references; no old UI frames are embedded.
+
+## Recording setup
+
+| Item | Value |
+| --- | --- |
+| Resolution | 720 x 405 |
+| Palette | 64 colors, adaptive palette |
+| Playback | Variable frame delay, approximately 5–16 seconds per clip |
+| Pointer | Recorded synthetic pointer ring with click pulse |
+| Audio | None |
+| Data | Temporary demo events, removed after recording |
+| Total size | Approximately 13 MB |
+
+The clips are intentionally slower than the original recordings so that each action and its result remain visible.
+
+## Requirement mapping
+
+| Requirement | Clip | Length |
+| --- | --- | --- |
+| REQ-1.1 Natural-language input, draft, direct create | [01-quick-add.gif](demo/01-quick-add.gif) | 11.3 s |
+| REQ-1.2 Five event types and detail labels | [02-event-types.gif](demo/02-event-types.gif) | 15.7 s |
+| REQ-1.3 Priority lanes in the timeline | [03-priority-lanes.gif](demo/03-priority-lanes.gif) | 5.8 s |
+| REQ-1.4 Conflict detection and apply a suggestion | [04-conflict-apply.gif](demo/04-conflict-apply.gif) | 12.8 s |
+| REQ-1.4 Conflict detection and keep the current plan | [05-conflict-confirm.gif](demo/05-conflict-confirm.gif) | 11.0 s |
+| REQ-2.1 Drag an event to reschedule | [06-drag-reschedule.gif](demo/06-drag-reschedule.gif) | 4.9 s |
+| REQ-2.2 Week view, multi-day event and weather | [07-week-view.gif](demo/07-week-view.gif) | 6.5 s |
+| REQ-3.1 DDL card and countdown | [08-ddl-countdown.gif](demo/08-ddl-countdown.gif) | 4.9 s |
+| REQ-3.1 Strong reminder and snooze | [09-strong-reminder.gif](demo/09-strong-reminder.gif) | 4.1 s |
+| REQ-4.1 Weather-sensitive event and lookahead | [10-weather-sensitive.gif](demo/10-weather-sensitive.gif) | 14.4 s |
+| REQ-4.3 Persistence after refresh | [11-persistence.gif](demo/11-persistence.gif) | 6.1 s |
+
+## Clips
+
+### Quick Add
+
+<img src="demo/01-quick-add.gif" width="720" alt="Quick Add">
+
+### Event types
+
+<img src="demo/02-event-types.gif" width="720" alt="Event types">
+
+### Priority lanes
+
+<img src="demo/03-priority-lanes.gif" width="720" alt="Priority lanes">
+
+### Conflict: apply a suggestion
+
+<img src="demo/04-conflict-apply.gif" width="720" alt="Conflict apply">
+
+### Conflict: keep the current plan
+
+<img src="demo/05-conflict-confirm.gif" width="720" alt="Conflict confirm">
+
+### Drag to reschedule
+
+<img src="demo/06-drag-reschedule.gif" width="720" alt="Drag reschedule">
+
+### Week view
+
+<img src="demo/07-week-view.gif" width="720" alt="Week view">
+
+### DDL countdown
+
+<img src="demo/08-ddl-countdown.gif" width="720" alt="DDL countdown">
+
+### Strong reminder
+
+<img src="demo/09-strong-reminder.gif" width="720" alt="Strong reminder">
+
+### Weather-sensitive event
+
+<img src="demo/10-weather-sensitive.gif" width="720" alt="Weather-sensitive event">
+
+### Persistence after refresh
+
+<img src="demo/11-persistence.gif" width="720" alt="Persistence after refresh">
