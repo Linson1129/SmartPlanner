@@ -53,7 +53,7 @@ UI 组件、设计来源、完整配色表和参考链接见 [docs/UI-DESIGN.md]
 
 ## 功能演示
 
-当前界面下重录的功能 GIF 见 [docs/DEMO.md](docs/DEMO.md)。这些片段使用指针高亮和较慢的操作节奏，覆盖 Quick Add、事件类型、优先级泳道、冲突处理、拖拽改期、周视图、DDL、强提醒、天气敏感和刷新持久化。
+当前界面下重录的功能 GIF 见 [docs/DEMO.md](docs/DEMO.md)。这些片段使用指针高亮和较慢的操作节奏，覆盖 Quick Add、事件类型、优先级泳道、冲突处理、拖拽改期、周视图、DDL、强提醒、天气敏感和刷新持久化。高分辨率 WebP 与 960 x 540 HQ GIF 见 [docs/demo/hq](docs/demo/hq)。
 
 ## Docker
 

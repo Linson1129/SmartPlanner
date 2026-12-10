@@ -18,6 +18,29 @@ The clips are intentionally slower than the original recordings so that each act
 
 The strong-reminder clip uses a deterministic heartbeat fixture so the modal remains inside the short recording window. The modal itself is the application's real reminder component.
 
+## High-quality exports
+
+The source recordings were captured at 1440 x 810. The inline GIFs on this page are the small 720 x 405 previews. For presentation and review use the files in [`hq/`](hq/):
+
+- **WebP**: 1440 x 810, true colour, best visual quality, small files. Suitable for browsers and documentation.
+- **HQ GIF**: 960 x 540, 128 colours, larger files. Suitable for PowerPoint and tools that do not support animated WebP.
+
+| Clip | WebP 1440 | HQ GIF 960 |
+| --- | --- | --- |
+| Quick Add | [webp](hq/01-quick-add.webp) | [gif](hq/01-quick-add.gif) |
+| Event types | [webp](hq/02-event-types.webp) | [gif](hq/02-event-types.gif) |
+| Priority lanes | [webp](hq/03-priority-lanes.webp) | [gif](hq/03-priority-lanes.gif) |
+| Conflict: apply | [webp](hq/04-conflict-apply.webp) | [gif](hq/04-conflict-apply.gif) |
+| Conflict: keep | [webp](hq/05-conflict-confirm.webp) | [gif](hq/05-conflict-confirm.gif) |
+| Drag reschedule | [webp](hq/06-drag-reschedule.webp) | [gif](hq/06-drag-reschedule.gif) |
+| Week view | [webp](hq/07-week-view.webp) | [gif](hq/07-week-view.gif) |
+| DDL countdown | [webp](hq/08-ddl-countdown.webp) | [gif](hq/08-ddl-countdown.gif) |
+| Strong reminder | [webp](hq/09-strong-reminder.webp) | [gif](hq/09-strong-reminder.gif) |
+| Weather-sensitive | [webp](hq/10-weather-sensitive.webp) | [gif](hq/10-weather-sensitive.gif) |
+| Persistence | [webp](hq/11-persistence.webp) | [gif](hq/11-persistence.gif) |
+
+The HQ exports are approximately 3.5 MB total as WebP and 26 MB total as GIF. The inline previews remain compressed to keep this document light.
+
 ## Requirement mapping
 
 | Requirement | Clip | Length |
