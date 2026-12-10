@@ -16,6 +16,8 @@ These clips were re-recorded in the current Ink & Linen interface. The original 
 
 The clips are intentionally slower than the original recordings so that each action and its result remain visible.
 
+The strong-reminder clip uses a deterministic heartbeat fixture so the modal remains inside the short recording window. The modal itself is the application's real reminder component.
+
 ## Requirement mapping
 
 | Requirement | Clip | Length |
